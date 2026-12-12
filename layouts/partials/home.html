@@ -2,7 +2,7 @@
   <div class="intro">
     <div>
       <p class="role">Full-stack engineer · Applied AI</p>
-      <h1>I build software that understands spoken Greek.</h1>
+      <h1>I build full-stack products with applied AI inside.</h1>
       <div class="links">
         <a href="{{ relref . "/cv" }}">View CV</a>
         {{ range sort .Site.Params.social "weight" }}
@@ -13,7 +13,14 @@
     {{ with .Site.GetPage "/posts/voice-appointment-finder" }}
       <div class="voice">
         <h2>Find a doctor by voice</h2>
-        <p lang="el">«Πονάει το γόνατό μου, θέλω ραντεβού στη Θεσσαλονίκη την άλλη εβδομάδα.»</p>
+        <div class="wave" aria-hidden="true">{{ range seq 24 }}<i style="animation-delay:{{ mod (mul . 37) 600 }}ms"></i>{{ end }}</div>
+        <p lang="el" class="say">{{ range split "«Πονάει το γόνατό μου, θέλω ραντεβού στη Θεσσαλονίκη την άλλη εβδομάδα.»" " " }}<span>{{ . }} </span>{{ end }}</p>
+        <p class="intent" aria-label="Extracted intent: specialty orthopaedist, place Thessaloniki, dates next week">
+          <span>specialty: <b>orthopaedist</b></span>
+          <span>place: <b>Θεσσαλονίκη</b></span>
+          <span>dates: <b>next week</b></span>
+          <span>intent in <b>~0.6 s</b></span>
+        </p>
         <p>My prototype turns a spoken request into a list of nearby doctors with open appointments.</p>
         <div class="links">
           <a href="{{ .Params.demo }}"><span aria-hidden="true">▶ </span>Watch demo</a>
@@ -44,7 +51,34 @@
   .portfolio .links a, .portfolio h2 a, .portfolio > a { color: inherit; text-decoration: underline; text-underline-offset: .35rem; }
   .portfolio a:hover, .portfolio a:focus-visible { text-decoration-thickness: .25rem; }
   .portfolio .voice { background: #103f3b; color: #f3fcf7; padding: 3rem; border-radius: 1.6rem; }
-  .portfolio .voice p[lang] { font: 2.6rem/1.26 Georgia, serif; color: #bcf5cf; margin: 1.8rem 0; }
+  .portfolio .voice p[lang] { font: 2.6rem/1.26 Georgia, serif; color: #bcf5cf; margin: 1.4rem 0; }
+  .portfolio .wave { display: flex; gap: .3rem; align-items: center; height: 3.6rem; margin-top: 1.4rem; }
+  .portfolio .wave i { width: .4rem; height: .8rem; border-radius: .2rem; background: #bcf5cf; }
+  .portfolio .intent { display: flex; flex-wrap: wrap; gap: .8rem; font: 1.35rem/1.6 ui-monospace, monospace; background: #0a2b28; border-radius: 1rem; padding: 1.2rem; margin-bottom: 1.6rem; }
+  .portfolio .intent span { border: 1px solid #2f6b63; border-radius: .6rem; padding: .2rem .8rem; }
+  .portfolio .intent b { color: #bcf5cf; font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio .wave i { animation: pf-wave 1.1s ease-in-out infinite; }
+    .portfolio .say span, .portfolio .intent span { opacity: 0; animation: pf-in .35s ease-out forwards; }
+    .portfolio .intent span { transform: translateY(.6rem); }
+  }
+  @keyframes pf-wave { 50% { height: 3.2rem; } }
+  .portfolio .say span:nth-child(1) { animation-delay: 0ms; }
+  .portfolio .say span:nth-child(2) { animation-delay: 160ms; }
+  .portfolio .say span:nth-child(3) { animation-delay: 320ms; }
+  .portfolio .say span:nth-child(4) { animation-delay: 480ms; }
+  .portfolio .say span:nth-child(5) { animation-delay: 640ms; }
+  .portfolio .say span:nth-child(6) { animation-delay: 800ms; }
+  .portfolio .say span:nth-child(7) { animation-delay: 960ms; }
+  .portfolio .say span:nth-child(8) { animation-delay: 1120ms; }
+  .portfolio .say span:nth-child(9) { animation-delay: 1280ms; }
+  .portfolio .say span:nth-child(10) { animation-delay: 1440ms; }
+  .portfolio .say span:nth-child(11) { animation-delay: 1600ms; }
+  .portfolio .intent span:nth-child(1) { animation-delay: 2000ms; }
+  .portfolio .intent span:nth-child(2) { animation-delay: 2350ms; }
+  .portfolio .intent span:nth-child(3) { animation-delay: 2700ms; }
+  .portfolio .intent span:nth-child(4) { animation-delay: 3050ms; }
+  @keyframes pf-in { to { opacity: 1; transform: none; } }
   .portfolio .voice .links { margin-top: 2rem; }
   .portfolio .links a:first-child { padding: .9rem 1.4rem; background: #bcf5cf; color: #103f3b; border-radius: .6rem; text-decoration: none; font-weight: 600; }
   .portfolio .links a:first-child:hover { background: #95e9b2; }
