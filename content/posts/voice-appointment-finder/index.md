@@ -91,9 +91,25 @@ Intent extraction takes about 0.6 seconds, so it isn't the slow part. I pulled 1
 
 The unit search was the slow part, and the cause was in my own aggregator. To find the earliest date, it probed every unit in the whole prefecture, 20 at a time, and only *then* applied the user's radius. Unit dates weren't cached (doctor dates were), and when a search widened its radius it repeated the full scan at each step. A search with no radius over all of Attica hit the 30-second timeout.
 
-The fix applies the radius before probing, probes at most the 60 nearest units, and caches unit dates for 15 minutes, as doctor dates already were. It also recovers from a stalled upstream connection without a restart. It shipped, but I haven't yet repeated the 14-day latency measurement with it, so I don't have an "after" number to show for this part.
+The fix applies the radius before probing, probes at most the 60 nearest units, and caches unit dates for 15 minutes, as doctor dates already were. It also recovers from a stalled upstream connection without a restart. It shipped, but I haven't yet repeated the 14-day latency measurement with it, so I don't have an "after" number to show for this part. (I only got the unit-date cache working in December, as I explain below.)
 
 While I worked on this, the voice bar also started saying what it is doing: "I heard you…", "Understanding…", "Searching N units…".
+
+## December update: why the cache never hit and when to show the doctors
+
+I asked two other models to review the project and see where I could speed it up. One of them spotted a problem with the cache key in my aggregator. It included the end of the search window, which the server calculated from the current time down to the millisecond. Even if you repeated the same search straight away, you got a different key.
+
+I wrote a test that runs the same search twice. The aggregator sent 2 probes to the Ministry the first time and 2 more the second time. I now round the current time down to the nearest 15 minutes and use that value for both ends of the window. The second search sends no probes.
+
+By default I search for ΕΟΠΥΥ doctors and public units at the same time. At p50 the doctors take about 0.25 s and the units about 3.4 s. I was making you wait for the units even if you wanted one of the doctors.
+
+Now the server streams the doctors to the page as soon as it gets them. A line on the page tells you it's still checking the public units. You can pick a doctor straight away, which cancels the unit search.
+
+{{< figure src="preview-timeline.svg" width="440" alt="Both searches start together. At 0.26 s you can now pick an ΕΟΠΥΥ doctor. Before, the page stayed empty until the full list arrived at 3.4 s." caption="I replayed the measured delays in a test (250 ms for doctors, 3,400 ms for units). The first cards reached the page in 260 ms, down from 3,408 ms." >}}
+
+On the live service I searched for a cardiologist within 20 km, once in Patras and once in Larissa. The first cards took about 0.77 s in both searches. The full list took 1.2 s and 2.0 s respectively. I wouldn't take those times as typical, since a directory scan was running on the same Ministry session.
+
+The review also turned up a bug with *«ο πρώτος»* ("the first one"). If you said that, the app opened the first result the server sent. The list on screen could be in a different order if you sorted by distance or if dates came in later. So you could end up looking at a different unit from the one on the top card. I now use the same sort function for the list and for voice follow-ups.
 
 ## Trade-offs
 
@@ -107,5 +123,7 @@ While I worked on this, the voice bar also started saying what it is doing: "I h
 - A fast path for navigation has just shipped: short turns like "back" or "the second one" now go to a small classifier first. On a 39-phrase bench it got 37 right, and at confidence ≥ 0.7 it got 32 of 32. It answers in about 0.3 s, against about 0.6 s for the LLM.
 - Re-measure the unit search on two weeks of logs with the aggregator fix.
 - Pay for capacity on one LLM provider, so the whole voice search no longer depends on one free API key.
-- Small latency wins: load the engine's dependencies while the extractor runs, and cancel the Ministry call when the user leaves the page.
+- Load the engine's dependencies while the extractor runs. When you cancel a search on the page, pass the cancel signal all the way to the aggregator.
+- Give your search priority over the nightly directory scan. The two share a Ministry session.
+- If I can tell the specialty and place from the partial transcript, start the search while you're still talking.
 - Fix the three remaining failures, starting with corrections inside a sentence.
