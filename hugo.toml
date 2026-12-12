@@ -14,7 +14,7 @@ enableEmoji = true
 [params]
   author = "Angelos Papamichail"
   info = "Electrical and Computer Engineer"
-  description = "Angelos Papamichail's personal website"
+  description = "Angelos Papamichail, full-stack engineer working on applied AI, Greek speech recognition and public transport."
   keywords = "blog,developer,personal"
   avatarURL = "https://avatars.githubusercontent.com/u/55174356?v=4"
   
@@ -30,7 +30,7 @@ enableEmoji = true
   
   # Social links
   [[params.social]]
-    name = "Github"
+    name = "GitHub"
     icon = "fa fa-github fa-2x"
     weight = 1
     url = "https://github.com/angelospk"

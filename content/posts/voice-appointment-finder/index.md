@@ -1,4 +1,5 @@
 +++
+demo = "https://www.youtube.com/watch?v=wLwOOCWtUp0"
 title = "Finding a doctor's appointment by voice, in Greek"
 description = "A private voice front end for the Greek public e-appointment system: streaming speech-to-text, an LLM that extracts a structured intent, and a 64-utterance eval that found real routing bugs."
 date = "2026-10-14"
@@ -14,7 +15,7 @@ I built a voice front end for it. You say something like *«πονάει το γ
 The code is private, and the app runs only for me and a few people I share demo links with. Below is how it is built, how I measured it, and what the measurements changed.
 
 {{< notice info "Demo video" >}}
-**[▶ Watch the demo on YouTube](https://www.youtube.com/watch?v=wLwOOCWtUp0)**: a spoken search from start to results.
+**[▶ Watch the demo on YouTube]({{< param demo >}})**: a spoken search from start to results.
 
 The prototype is shown through this video. There is no public live demo.
 {{< /notice >}}

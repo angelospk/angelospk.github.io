@@ -1,0 +1,60 @@
+<section class="container portfolio">
+  <div class="intro">
+    <div>
+      <p class="role">Full-stack engineer · Applied AI</p>
+      <h1>I build software that understands spoken Greek.</h1>
+      <div class="links">
+        <a href="{{ relref . "/cv" }}">View CV</a>
+        {{ range sort .Site.Params.social "weight" }}
+          <a href="{{ .url }}">{{ .name }}</a>
+        {{ end }}
+      </div>
+    </div>
+    {{ with .Site.GetPage "/posts/voice-appointment-finder" }}
+      <div class="voice">
+        <h2>Find a doctor by voice</h2>
+        <p lang="el">«Πονάει το γόνατό μου, θέλω ραντεβού στη Θεσσαλονίκη την άλλη εβδομάδα.»</p>
+        <p>My prototype turns a spoken request into a list of nearby doctors with open appointments.</p>
+        <div class="links">
+          <a href="{{ .Params.demo }}"><span aria-hidden="true">▶ </span>Watch demo</a>
+          <a href="{{ .RelPermalink }}">How it works</a>
+        </div>
+      </div>
+    {{ end }}
+  </div>
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/greek-council-asr" }}">OpenCouncil <span aria-hidden="true">→</span></a></h2>
+    <p>During Google Summer of Code, I tested Whisper on Greek council recordings. The new model skipped fewer words. The overall error rate was too close to justify switching.</p>
+  </div>
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/staseis" }}">Staseis <span aria-hidden="true">→</span></a></h2>
+    <p>I built a live transit map for Athens and Thessaloniki. One Go API serves both the web map and the Android app.</p>
+  </div>
+  <a href="{{ relref . "/projects" }}">All projects →</a>
+</section>
+<style>
+  .portfolio { padding-block: clamp(1rem, 5vw, 6rem); font-size: 1.7rem; line-height: 1.5; }
+  .portfolio .intro, .portfolio .work { display: grid; align-items: center; gap: 4rem; }
+  .portfolio .intro { grid-template-columns: 1.1fr 1fr; margin-bottom: 4rem; }
+  .portfolio .role { font-weight: 600; }
+  .portfolio h1 { margin: 1.6rem 0 2.8rem; font-size: clamp(3.6rem, 5.2vw, 5.4rem); line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
+  .portfolio h2 { color: inherit; margin: 0; font-size: 2rem; }
+  .portfolio p { margin: 0; }
+  .portfolio .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
+  .portfolio .links a, .portfolio h2 a, .portfolio > a { color: inherit; text-decoration: underline; text-underline-offset: .35rem; }
+  .portfolio a:hover, .portfolio a:focus-visible { text-decoration-thickness: .25rem; }
+  .portfolio .voice { background: #103f3b; color: #f3fcf7; padding: 3rem; border-radius: 1.6rem; }
+  .portfolio .voice p[lang] { font: 2.6rem/1.26 Georgia, serif; color: #bcf5cf; margin: 1.8rem 0; }
+  .portfolio .voice .links { margin-top: 2rem; }
+  .portfolio .links a:first-child { padding: .9rem 1.4rem; background: #bcf5cf; color: #103f3b; border-radius: .6rem; text-decoration: none; font-weight: 600; }
+  .portfolio .links a:first-child:hover { background: #95e9b2; }
+  .portfolio .work { grid-template-columns: 20rem 1fr; border-top: 1px solid #8886; padding: 2.4rem 0; align-items: baseline; }
+  @media (max-width: 960px) {
+    .float-container { position: absolute; z-index: 1; top: 5.5rem; bottom: auto; }
+  }
+  @media (max-width: 760px) {
+    .portfolio .intro, .portfolio .work { grid-template-columns: 1fr; gap: 1rem; }
+    .portfolio .intro { gap: 3rem; margin-bottom: 3rem; }
+    .portfolio .voice { padding: 2rem; }
+  }
+</style>
