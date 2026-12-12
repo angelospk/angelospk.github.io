@@ -1,0 +1,81 @@
+{{- /* The web CV is rendered from data/portfolio/*.yaml, the same files the PDF generator reads. Edit the YAML, not this page. */ -}}
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+{{ $d := .Site.Data.portfolio }}
+{{ $p := $d.personal.profile }}
+<section class="container page cv">
+  <article>
+    <header>
+      <h1 class="title">{{ $p.name }}</h1>
+      <p class="cv-links">
+        <a href="mailto:{{ $p.email }}">Email</a> ·
+        <a href="{{ $p.social.github }}">GitHub</a> ·
+        <a href="{{ $p.social.linkedin }}">LinkedIn</a> ·
+        <a href="{{ .Params.pdf }}">Download PDF</a>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>{{ $p.summary }}</p>
+
+    <h2>Experience</h2>
+    {{ range where $d.experience.experiences "military" "!=" true }}
+      <h3>{{ or .title_en .title }} | {{ or .organization_en .organization }}</h3>
+      <p class="cv-meta">{{ .period.start }} – {{ with .period.end }}{{ . }}{{ else }}Present{{ end }}</p>
+      {{ with .highlights }}
+        <ul>
+          {{ range . }}
+            <li>{{ with .link }}{{ if not (hasPrefix . "#") }}<a href="{{ . }}">{{ end }}{{ end }}{{ .text }}{{ with .link }}{{ if not (hasPrefix . "#") }}</a>{{ end }}{{ end }}</li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <p>{{ .description }}</p>
+      {{ end }}
+    {{ end }}
+    {{ range where $d.experience.experiences "military" true }}
+      <p class="cv-meta">{{ .title }}, {{ .organization }} ({{ .period.start }} – {{ .period.end }})</p>
+    {{ end }}
+
+    <h2>Selected projects</h2>
+    {{ range .Params.projects }}
+      {{ $id := . }}
+      {{ range where $d.projects "id" $id }}
+        <h3><a href="{{ printf "projects/%s/" $id | relURL }}">{{ .title }}</a></h3>
+        <p>{{ .description }}</p>
+        <p class="cv-meta">{{ delimit .technologies ", " }}</p>
+      {{ else }}
+        {{ errorf "content/cv: project id %q is not in data/portfolio/projects.yaml" $id }}
+      {{ end }}
+    {{ end }}
+
+    <h2>Education</h2>
+    <ul>
+      {{ range $d.education.education }}
+        <li>{{ or .degree_en .degree }}, {{ or .institution_en .institution }} ({{ .period.start }}{{ if ne .period.start .period.end }}–{{ .period.end }}{{ end }}){{ with .gpa }}; GPA {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+
+    <h2>Technical skills</h2>
+    <ul>
+      {{ range slice "programming" "frameworks" "devops" "other" }}
+        {{ $names := slice }}{{ range index $d.skills.skills . }}{{ $names = $names | append .name }}{{ end }}
+        <li><strong>{{ index (dict "programming" "Languages" "frameworks" "Frameworks" "devops" "Infrastructure" "other" "AI and other") . }}:</strong> {{ delimit $names ", " }}</li>
+      {{ end }}
+    </ul>
+
+    <h2>Certifications</h2>
+    <ul>
+      {{ range $d.education.certifications }}
+        <li><a href="{{ .url }}">{{ .name }}</a>, {{ .issuer }}</li>
+      {{ end }}
+    </ul>
+
+    <h2>Languages</h2>
+    <p>{{ range $i, $l := $d.personal.languages }}{{ if $i }} · {{ end }}{{ $l.name }}: {{ $l.level }}{{ end }}</p>
+  </article>
+</section>
+<style>
+  .cv h3 { margin-bottom: .2rem; }
+  .cv .cv-meta { margin-top: 0; opacity: .75; font-size: .92em; }
+</style>
+{{ end }}

@@ -17,17 +17,12 @@ This is my personal website and blog built with [Hugo](https://gohugo.io/) using
    cd angelospk.github.io
    ```
 
-2. Initialize and update the theme submodule:
-   ```bash
-   git submodule update --init --recursive
-   ```
-
-3. Start the Hugo development server:
+2. Start the Hugo development server:
    ```bash
    hugo server -D
    ```
 
-4. Open your browser and navigate to http://localhost:1313/
+3. Open your browser and navigate to http://localhost:1313/
 
 ## Deployment to GitHub Pages
 
@@ -52,7 +47,8 @@ The workflow file is located at `.github/workflows/hugo.yml`.
 
 - Configuration: Edit the `hugo.toml` file to customize site settings.
 - Content: Add or modify content in the `content` directory.
-- Theme: The Hugo Coder theme is included as a Git submodule in `themes/hugo-coder`.
+- Theme: The Hugo Coder theme is vendored in `themes/hugo-coder` (plain files, not a submodule).
+- CV: `content/cv` is rendered from `data/portfolio/*.yaml`, the same data `cv/generate_tailored_cv.rb` turns into the PDF.
 
 ## License
 

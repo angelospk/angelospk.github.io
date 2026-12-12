@@ -6,7 +6,6 @@ on:
     paths:
       - 'cv/generate_tailored_cv.rb'
       - 'data/portfolio/**'
-      - 'data/portfolio_backup.yaml'
   workflow_dispatch:
     inputs:
       target:

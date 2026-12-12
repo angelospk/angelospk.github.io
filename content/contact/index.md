@@ -14,7 +14,7 @@ I'm always open to discussing new projects, opportunities, or just having a chat
 
 - **Email**: [angelos.papamichail@gmail.com](mailto:angelos.papamichail@gmail.com)
 - **Phone**: (+30) 697 024 6137
-- **LinkedIn**: [angelos-papamichail](https://www.linkedin.com/in/angelos-papamichail/-)
+- **LinkedIn**: [angelos-papamichail](https://www.linkedin.com/in/angelos-papamichail/)
 - **GitHub**: [angelospk](https://github.com/angelospk)
 
 ## Let's Connect
