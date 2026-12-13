@@ -2,7 +2,6 @@
 title = "Staseis is now on Android and iPhone"
 description = "Staseis covers 30 Greek cities, with live arrivals where available. A look at past waits on the 040 in Athens shows why the gaps between buses matter."
 date = "2026-12-13"
-draft = true
 tags = ["Staseis", "Greece", "public transport"]
 author = "Angelos Papamichail"
 +++
