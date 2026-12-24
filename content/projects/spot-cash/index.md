@@ -7,25 +7,18 @@ categories = ["fullstack"]
 weight = 8
 +++
 
-# SpotifyPay
-
-**Spotify Family Cost Splitter**
-
-## Overview
-
 Εφαρμογή υπολογισμού χρεώσεων για Spotify Family subscription.
 Υπολογίζει αυτόματα τι χρωστάει κάθε μέλος λαμβάνοντας υπόψη 
 αυξήσεις τιμών και στέλνει email ενημερώσεις.
 Built with React, Vite, and Shadcn UI.
 
-## Key Features
+## Key features
 
 - Complex State Management
 - Interactive Visualizations
-- Modern UI/UX
+- Interface
 - Serverless Backend
 
 ## Links
 
 - [GitHub](https://github.com/angelospk/spotifypay)
-

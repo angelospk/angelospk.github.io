@@ -1,32 +1,23 @@
 +++
 title = "SubtitleKit"
-description = "AI-Enhanced Subtitle Processing Toolkit"
+description = "Subtitle processing toolkit with LLM corrections"
 date = "2025-01-01"
 tags = ["Python", "AI/LLM", "PyPI", "Desktop App"]
 categories = ["Data", "Tools"]
 +++
 
-# SubtitleKit
-
-**Comprehensive Python Library for Subtitle Processing and Correction**
-
-[![PyPI version](https://badge.fury.io/py/subtitlekit.svg)](https://badge.fury.io/py/subtitlekit)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-
-## Overview
-
-SubtitleKit is a comprehensive Python library and desktop application for subtitle processing, synchronization, and correction. It's designed to streamline subtitle workflows, particularly for translation projects involving LLM integration.
+SubtitleKit is a Python library and desktop application for subtitle processing, synchronization, and correction. It's designed to streamline subtitle workflows, particularly for translation projects involving LLM integration.
 
 Available as a PyPI package, CLI tool, desktop application, and Google Colab notebook.
 
-## Key Features
+## Key features
 
-- **Merge & Sync** - Combine subtitle files with automatic synchronization
-- **Fix Overlaps** - Detect and correct timing issues and overlaps
-- **Apply Corrections** - Apply text corrections from JSON files
-- **LLM Integration** - Generate optimized JSON for translation workflows
+- **Merge and sync** - Combine subtitle files with automatic synchronization
+- **Fix overlaps** - Detect and correct timing issues and overlaps
+- **Apply corrections** - Apply text corrections from JSON files
+- **LLM integration** - Generate optimized JSON for translation workflows
 - **Cross-Platform** - Desktop GUI for Windows, macOS, Linux
-- **Colab Ready** - Works seamlessly in Google Colab notebooks
+- **Colab ready** - Works in Google Colab notebooks
 - **Bilingual UI** - English and Greek interface support
 
 ## Installation
@@ -37,7 +28,7 @@ pip install subtitlekit
 
 ## Usage
 
-### As a Library
+### As a library
 
 ```python
 from subtitlekit import merge_subtitles, fix_overlaps, apply_corrections
@@ -52,7 +43,7 @@ fix_overlaps("input.srt", "reference.srt", "fixed.srt")
 apply_corrections("input.srt", "corrections.json", "output.srt")
 ```
 
-### CLI Usage
+### CLI usage
 
 ```bash
 # Merge subtitles
@@ -67,16 +58,16 @@ subtitlekit corrections --input input.srt --corrections fixes.json --output corr
 
 ### Google Colab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1lvdSX7aNhNknLs9laxfTeKdK_xNUvLOY?usp=sharing)
+[Open in Colab](https://colab.research.google.com/drive/1lvdSX7aNhNknLs9laxfTeKdK_xNUvLOY?usp=sharing)
 
 ```python
 from subtitlekit.ui import show_ui
 show_ui(lang='en')  # or 'el' for Greek
 ```
 
-## Technical Details
+## Technical details
 
-### Merge Output Format
+### Merge output format
 
 Optimized JSON format for LLM translation workflows:
 
@@ -90,7 +81,7 @@ Optimized JSON format for LLM translation workflows:
 }
 ```
 
-### Corrections JSON Format
+### Corrections JSON format
 
 ```json
 [
@@ -109,6 +100,6 @@ Optimized JSON format for LLM translation workflows:
 - [GitHub](https://github.com/angelospk/SubtitleKit)
 - [PyPI](https://pypi.org/project/subtitlekit/)
 
-## Use Case
+## Use case
 
-This project grew out of my hobby of subtitling. SubtitleKit automates the tedious parts of subtitle work—fixing timing issues, merging helper tracks, and applying AI-generated corrections—letting me focus on the creative aspects of translation.
+This project grew out of my hobby of subtitling. SubtitleKit automates the tedious parts of subtitle work—fixing timing issues, merging helper tracks, and applying LLM-generated corrections—letting me focus on the creative aspects of translation.

@@ -17,13 +17,13 @@
     .navigation-list {
       @media only screen and (max-width: 768px) {
         background-color: $bg-color-dark;
-        border-top: solid 2px $alt-bg-color-dark;
-        border-bottom: solid 2px $alt-bg-color-dark;
+        border-top: solid 1px $border-color-dark;
+        border-bottom: solid 1px $border-color-dark;
       }
 
       .menu-separator {
         @media only screen and (max-width: 768px) {
-          border-top: 2px solid $fg-color-dark;
+          border-top: 1px solid $border-color-dark;
         }
       }
     }
@@ -31,7 +31,7 @@
     #menu-toggle {
       @media only screen and (max-width: 768px) {
         &:checked+label>i {
-          color: $alt-bg-color-dark;
+          color: $link-color-dark;
         }
       }
     }

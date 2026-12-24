@@ -1,4 +1,11 @@
 @mixin base_dark {
+  --bg: #{$bg-color-dark};
+  --fg: #{$fg-color-dark};
+  --fg-secondary: #{$text-secondary-dark};
+  --fg-muted: #{$text-muted-dark};
+  --border: #{$border-color-dark};
+  --link: #{$link-color-dark};
+
   color: $fg-color-dark;
   background-color: $bg-color-dark;
 
@@ -22,7 +29,8 @@
       color: $link-color-dark;
       font-weight: inherit;
       text-decoration: none;
-      font-size: 80%;
+      font-size: 1.6rem;
+      margin-left: 8px;
       visibility: hidden;
     }
 
@@ -44,7 +52,12 @@
   }
 
   blockquote {
-    border-left: 2px solid $alt-bg-color-dark;
+    border-left: 2px solid $border-color-dark;
+    color: $text-secondary-dark;
+  }
+
+  hr {
+    border-top: 1px solid $border-color-dark;
   }
 
   th,
@@ -58,7 +71,7 @@
 
   table td,
   table th {
-    border: 2px solid $alt-fg-color-dark;
+    border: 1px solid $border-color-dark;
   }
 
   table tr:first-child th {

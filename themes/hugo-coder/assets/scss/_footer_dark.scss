@@ -1,5 +1,7 @@
 @mixin footer_dark {
   .footer {
+    color: $text-secondary-dark;
+
     a {
       color: $link-color-dark;
     }

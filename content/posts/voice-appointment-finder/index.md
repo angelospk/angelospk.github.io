@@ -15,7 +15,7 @@ I built a voice front end for it. You say something like *«πονάει το γ
 The code is private, and the app runs only for me and a few people I share demo links with. Below is how it is built, how I measured it, and what the measurements changed.
 
 {{< notice info "Demo video" >}}
-**[▶ Watch the demo on YouTube]({{< param demo >}})**: a spoken search from start to results.
+**[Watch the demo on YouTube]({{< param demo >}})**: a spoken search from start to results.
 
 The prototype is shown through this video. There is no public live demo.
 {{< /notice >}}
