@@ -665,7 +665,8 @@
     Fills empty seats on commutes people in one Greek prefecture already drive: drivers
     publish their routes, passengers post where they need to be, and a driver whose
     route passes nearby gets asked. There is no dispatching and no in-app payment; the
-    driver always accepts explicitly. Go backend and Expo app, in active development.
+    driver always accepts explicitly. Go backend, with an Expo app and a Flutter rewrite
+    in progress, in active development.
   context:
     problem: |
       Outside the big cities there is nothing to match a passenger with the
@@ -693,6 +694,7 @@
     - "OSRM"
     - "React Native"
     - "Expo"
+    - "Flutter"
     - "TypeScript"
     - "Docker"
     - "MapLibre"
@@ -941,12 +943,21 @@
     A calm, well-documented interactive site that brings the LGBTQ+ community closer
     to people who do not know it from the inside. Instead of walls of text, it uses
     small interactive challenges and a quiz that make you think and check how much of
-    an ally you really are.
+    an ally you really are. Two interactives make the numbers concrete: «Στους 100»
+    reveals Greece vs EU figures from the FRA EU LGBTIQ Survey III 2024 country sheet
+    for Greece through a slider guess and a grid of 100, and «Πόσο χρονών ήσουν;» shows
+    each timeline milestone at the visitor's age.
   highlights:
     - text: "Interactive Challenges"
       detail: "Flip a card, answer a scenario, play with a switch, prompts that make newcomers think and tell allies something new."
+    - text: "«Στους 100» (OutOf100)"
+      detail: "Four questions, the visitor moves a slider to guess, then an SVG grid of 100 reveals the Greece vs EU figures from the FRA EU LGBTIQ Survey III 2024 country sheet for Greece."
+    - text: "Timeline: «Πόσο χρονών ήσουν;»"
+      detail: "The visitor enters a birth year (validated); a birth marker is inserted and each milestone shows the visitor's age then."
     - text: "Ally Quiz"
       detail: "A short quiz that reflects back how much of an ally you actually are, and answers questions people rarely ask out loud."
+    - text: "Self-Hosted Typography"
+      detail: "GFS Didot and Commissioner editorial fonts served by the site."
     - text: "Calm, Documented Tone"
       detail: "Avoids argument-by-shouting; explains why Pride exists in a grounded, accessible way."
   links:

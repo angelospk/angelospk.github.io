@@ -147,7 +147,7 @@ Church products showcase using Google Sheets as database.
 [Live Demo →](https://athoscy.vercel.app/)
 
 ### [WhyPride.gr](/projects/whypride/) (2026)
-Calm, interactive site explaining why Pride matters, using small challenges and an "how much of an ally are you" quiz instead of walls of text.
+Calm, interactive site explaining why Pride matters, using small challenges and an "how much of an ally are you" quiz instead of walls of text. Now with «Στους 100», a slider-and-grid interactive showing Greece vs EU figures from the FRA EU LGBTIQ Survey III 2024, and a timeline that shows each milestone at the visitor's age.
 
 [Live Site →](https://whypride.gr)
 

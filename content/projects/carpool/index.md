@@ -8,6 +8,7 @@ tags:
 - OSRM
 - React Native
 - Expo
+- Flutter
 - TypeScript
 - Docker
 - MapLibre
@@ -16,7 +17,7 @@ categories:
 - mobile
 ---
 
-Fills empty seats on commutes people in one Greek prefecture already drive: drivers publish their routes, passengers post where they need to be, and a driver whose route passes nearby gets asked. There is no dispatching and no in-app payment; the driver always accepts explicitly. Go backend and Expo app, in active development.
+Fills empty seats on commutes people in one Greek prefecture already drive: drivers publish their routes, passengers post where they need to be, and a driver whose route passes nearby gets asked. There is no dispatching and no in-app payment; the driver always accepts explicitly. Go backend, with an Expo app and a Flutter rewrite in progress, in active development.
 
 ## The problem
 
