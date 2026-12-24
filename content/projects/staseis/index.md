@@ -27,7 +27,7 @@ Greek transit operators send GPS positions for their buses, but only through und
 ## What I built
 
 - **[staseis-rt](https://github.com/angelospk/staseis-rt)** (Go): one binary, one instance per city, so a problem in one city never stops another. It polls every active route under one request budget (in Athens, at most 6 per second in total), matches each vehicle to a scheduled GTFS trip and serves a keyless JSON API plus GTFS-Realtime feeds. The Athens part started as a Go port of [foivospro/athens-gtfs-realtime](https://github.com/foivospro/athens-gtfs-realtime).
-- **[athens-transit-map](https://github.com/angelospk/athens-transit-map)** (Svelte 5, MapLibre): the web map at staseis.gr, with a page per city, stop and line, up to five followed lines in colourblind-safe colours, a trip planner, stop alerts by web push or Telegram bot, and per-city statistics.
+- **[staseis-map](https://github.com/angelospk/staseis-map)** (Svelte 5, MapLibre): the web map at staseis.gr, with a page per city, stop and line, up to five followed lines in colourblind-safe colours, a trip planner, stop alerts by web push or Telegram bot, and per-city statistics.
 - **[athens-transit-app](https://github.com/angelospk/athens-transit-app)** (Flutter): nearby stops, arrivals, a planner, alerts that keep running with the app closed, a lock-screen live card and home-screen widgets.
 
 ## Cities and sources
@@ -53,4 +53,4 @@ Greek transit operators send GPS positions for their buses, but only through und
 
 - [Live map](https://staseis.gr)
 - [API reference](https://angelospk.github.io/staseis-rt/)
-- [Backend](https://github.com/angelospk/staseis-rt) · [Map](https://github.com/angelospk/athens-transit-map) · [App](https://github.com/angelospk/athens-transit-app)
+- [Backend](https://github.com/angelospk/staseis-rt) · [Map](https://github.com/angelospk/staseis-map) · [App](https://github.com/angelospk/athens-transit-app)
