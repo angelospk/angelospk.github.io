@@ -6,26 +6,20 @@ tags = ["Go", "SQLite", "HTMX", "Alpine.js", "Tailwind CSS"]
 categories = ["Full Stack", "Backend"]
 +++
 
-# Order Local
-
-**Self-Hosted Restaurant Ordering System for Raspberry Pi**
-
-## Overview
-
 Order Local is a self-hosted restaurant ordering system designed to run on Raspberry Pi. Customers scan QR codes at their table to browse the menu and place orders directly from their mobile browsers—no app installation required.
 
 The system prioritizes simplicity and reliability: a single Go binary with zero runtime dependencies, optimized to run on hardware as modest as a Raspberry Pi 3B+ with just 1GB of RAM.
 
-## Key Features
+## Key features
 
-- **Single Binary Deployment** - Pure Go executable with no CGO, no runtime dependencies
-- **Low Resource Consumption** - Works within 1GB RAM, < 2 second startup time
-- **Real-time Updates** - Server-Sent Events (SSE) for live order tracking
-- **Mobile-first Design** - Responsive web UI optimized for customer ordering
-- **Role-based Access** - Customer (anonymous), Waiter (PIN), Admin (email/password)
-- **Clean Architecture** - TDD approach with 95%+ test coverage on core components
+- **Single binary deployment** - Pure Go executable with no CGO, no runtime dependencies
+- **Low resource consumption** - Works within 1GB RAM, < 2 second startup time
+- **Real-time updates** - Server-Sent Events (SSE) for live order tracking
+- **Mobile-first design** - Responsive web UI optimized for customer ordering
+- **Role-based access** - Customer (anonymous), Waiter (PIN), Admin (email/password)
+- **Clean architecture** - TDD approach with 95%+ test coverage on core components
 
-## Technical Implementation
+## Technical implementation
 
 ### Architecture
 
@@ -52,7 +46,7 @@ Domain → Repository → Handler
 | **Frontend** | templ + templui + HTMX + Alpine.js |
 | **Styling** | Tailwind CSS via CDN |
 
-### Order Status Flow
+### Order status flow
 
 ```
 pending → confirmed → preparing → ready → completed
@@ -60,14 +54,14 @@ pending → confirmed → preparing → ready → completed
       → cancelled ←←←←←←←←←←←←←←←←←←←
 ```
 
-## Development Highlights
+## Development highlights
 
-- **Test-Driven Development** - Tests written before implementation
-- **Race Detection** - All tests pass with `-race` flag
-- **Pre-commit Hooks** - Format → Test → Lint pipeline
-- **Conventional Commits** - Structured git history
+- **Test-driven development** - Tests written before implementation
+- **Race detection** - All tests pass with `-race` flag
+- **Pre-commit hooks** - Format → Test → Lint pipeline
+- **Conventional commits** - Structured git history
 
-### Test Coverage
+### Test coverage
 
 | Package | Coverage |
 |---------|----------|
@@ -76,7 +70,7 @@ pending → confirmed → preparing → ready → completed
 | internal/repository | 85.4% |
 | internal/config | 100% |
 
-## Project Status
+## Project status
 
 | Phase | Status |
 |-------|--------|
@@ -87,7 +81,7 @@ pending → confirmed → preparing → ready → completed
 | Testing | ✅ Complete |
 | Raspberry Pi Deployment | ⏳ Pending |
 
-## Lessons Learned
+## Lessons learned
 
 - SQLite with pure Go drivers enables truly portable single-binary deployments
 - HTMX + templ provides an excellent developer experience for server-rendered apps

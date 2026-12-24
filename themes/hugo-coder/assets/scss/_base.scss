@@ -9,17 +9,27 @@ html {
   font-size: 62.5%;
 }
 
+:root {
+  --bg: #{$bg-color};
+  --fg: #{$fg-color};
+  --fg-secondary: #{$text-secondary};
+  --fg-muted: #{$text-muted};
+  --border: #{$border-color};
+  --link: #{$link-color};
+}
+
 body {
   color: $fg-color;
   background-color: $bg-color;
   font-family: $font-family;
-  font-size: 1.8em;
+  font-size: 1.8rem;
   font-weight: 400;
-  line-height: 1.8em;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
 
   @media only screen and (max-width: 768px) {
-    font-size: 1.6em;
-    line-height: 1.6em;
+    font-size: 1.6rem;
+    line-height: 1.6;
   }
 }
 
@@ -31,7 +41,11 @@ a {
   font-weight: 500;
   color: $link-color;
   text-decoration: none;
-  transition: all 0.25s ease-in;
+  transition:
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &:focus,
   &:hover {
@@ -39,10 +53,26 @@ a {
   }
 }
 
+:focus-visible {
+  outline: 2px solid $link-color;
+  outline-offset: 2px;
+}
+
 p {
   margin: 2rem 0 2rem 0;
   @media only screen and (max-width: 768px) {
-    margin: 1.5rem 0 1.5rem 0;
+    margin: 1.6rem 0 1.6rem 0;
+  }
+}
+
+ul,
+ol {
+  margin: 2rem 0;
+  padding-left: 2.4rem;
+
+  @media only screen and (max-width: 768px) {
+    margin: 1.6rem 0;
+    padding-left: 2rem;
   }
 }
 
@@ -53,9 +83,13 @@ h4,
 h5,
 h6 {
   font-family: $font-family;
-  font-weight: 600;
+  font-weight: 500;
   color: $alt-fg-color;
-  margin: 4rem 0 2.5rem 0;
+  margin: 3.2rem 0 1.6rem 0;
+
+  @media only screen and (max-width: 768px) {
+    margin: 2.4rem 0 1.2rem 0;
+  }
 
   &:hover .heading-link {
     visibility: visible;
@@ -65,7 +99,8 @@ h6 {
     color: $link-color;
     font-weight: inherit;
     text-decoration: none;
-    font-size: 80%;
+    font-size: 1.6rem;
+    margin-left: 8px;
     visibility: hidden;
   }
 
@@ -77,76 +112,68 @@ h6 {
 }
 
 h1 {
-  font-size: 3.2rem;
-  line-height: 3.6rem;
+  font-size: 3.6rem;
+  line-height: 1.15;
+  font-weight: 600;
 
   @media only screen and (max-width: 768px) {
-    font-size: 3rem;
-    line-height: 3.4rem;
+    font-size: 3.2rem;
   }
 }
 
 h2 {
-  font-size: 2.8rem;
-  line-height: 3.2rem;
+  font-size: 2.4rem;
+  line-height: 1.3;
 
   @media only screen and (max-width: 768px) {
-    font-size: 2.6rem;
-    line-height: 3rem;
+    font-size: 2.2rem;
   }
 }
 
 h3 {
-  font-size: 2.4rem;
-  line-height: 2.8rem;
+  font-size: 2rem;
+  line-height: 1.3;
 
   @media only screen and (max-width: 768px) {
-    font-size: 2.2rem;
-    line-height: 2.6rem;
+    font-size: 1.8rem;
   }
 }
 
 h4 {
-  font-size: 2.2rem;
-  line-height: 2.6rem;
+  font-size: 1.8rem;
+  line-height: 1.4;
 
   @media only screen and (max-width: 768px) {
-    font-size: 2rem;
-    line-height: 2.4rem;
+    font-size: 1.6rem;
   }
 }
 
 h5 {
-  font-size: 2rem;
-  line-height: 2.4rem;
-
-  @media only screen and (max-width: 768px) {
-    font-size: 1.8rem;
-    line-height: 2.2rem;
-  }
+  font-size: 1.6rem;
+  line-height: 1.4;
 }
 
 h6 {
-  font-size: 1.8rem;
-  line-height: 2.2rem;
-
-  @media only screen and (max-width: 768px) {
-    font-size: 1.6rem;
-    line-height: 2rem;
-  }
+  font-size: 1.4rem;
+  line-height: 1.5;
 }
 
 b,
 strong {
-  font-weight: 700;
+  font-weight: 500;
+}
+
+em {
+  font-style: normal;
+  font-weight: 500;
 }
 
 .highlight {
   div,
   pre {
-    margin: 2rem 0 2rem;
-    padding: 1rem;
-    border-radius: 1rem;
+    margin: 2.4rem 0;
+    padding: 1.6rem;
+    border-radius: 8px;
     overflow-x: auto;
   }
 }
@@ -156,11 +183,11 @@ pre {
   font-family: $code-font-family;
   font-size: 1.6rem;
   font-weight: 400;
-  line-height: 2.6rem;
+  line-height: 1.6;
   overflow-x: auto;
-  margin: 2rem 0 2rem;
-  padding: 1rem;
-  border-radius: 1rem;
+  margin: 2.4rem 0;
+  padding: 1.6rem;
+  border-radius: 8px;
 
   code {
     display: inline-block;
@@ -173,21 +200,33 @@ code {
   font-family: $code-font-family;
   font-size: 1.6rem;
   font-weight: 400;
-  border-radius: 0.6rem;
-  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  padding: 4px 8px;
   background-color: $darker-alt-bg-color;
   color: $fg-color;
   @media only screen and (max-width: 768px) {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 }
 
 blockquote {
-  border-left: 2px solid $alt-bg-color;
+  margin: 2rem 0;
+  border-left: 2px solid $border-color;
+  color: $text-secondary;
   padding-left: 2rem;
-  line-height: 2.2rem;
+  line-height: 1.7;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
+
+  @media only screen and (max-width: 768px) {
+    margin: 1.6rem 0;
+  }
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid $border-color;
+  margin: 2.4rem 0;
 }
 * {
   -webkit-tap-highlight-color: transparent;
@@ -198,13 +237,24 @@ td {
   padding: 1.6rem;
 }
 
+th {
+  font-weight: 500;
+  text-align: left;
+}
+
 table {
   border-collapse: collapse;
+
+  @media only screen and (max-width: 768px) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 table td,
 table th {
-  border: 2px solid $alt-fg-color;
+  border: 1px solid $border-color;
 }
 
 table tr:first-child th {
@@ -258,11 +308,16 @@ figure {
 }
 
 .container {
-  margin: 1rem auto;
+  margin: 0 auto;
   max-width: 90rem;
   width: 100%;
-  padding-left: 2rem;
-  padding-right: 2rem;
+  padding-left: 2.4rem;
+  padding-right: 2.4rem;
+
+  @media only screen and (max-width: 768px) {
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
 }
 
 .fab {
@@ -287,4 +342,15 @@ figure {
 
 .fas {
   font-weight: 900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

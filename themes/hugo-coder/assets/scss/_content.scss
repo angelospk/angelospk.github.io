@@ -4,22 +4,27 @@
   margin-top: 1.6rem;
   margin-bottom: 3.2rem;
   @media only screen and (max-width: 768px) {
-    margin-top: 1rem;
-    margin-bottom: 1.6rem;
+    margin-top: 1.6rem;
+    margin-bottom: 2.4rem;
   }
 
   header {
     margin-top: 6.4rem;
     margin-bottom: 3.2rem;
 
+    @media only screen and (max-width: 768px) {
+      margin-top: 3.2rem;
+      margin-bottom: 2.4rem;
+    }
+
     h1 {
-      font-size: 4.2rem;
-      line-height: 4.6rem;
+      font-size: 3.6rem;
+      line-height: 1.15;
+      font-weight: 600;
       margin: 0;
 
       @media only screen and (max-width: 768px) {
-        font-size: 4rem;
-        line-height: 4.4rem;
+        font-size: 3.2rem;
       }
     }
   }
@@ -29,7 +34,7 @@
       @extend %fa-icon;
       @extend .fa-solid;
       content: fa-content($fa-var-external-link);
-      padding-left: 0.5em;
+      padding-left: 4px;
       font-size: 0.75em;
     }
 
@@ -40,7 +45,7 @@
     }
 
     footer {
-      margin-top: 4rem;
+      margin-top: 3.2rem;
 
       .see-also {
         margin: 3.2rem 0;
@@ -52,64 +57,79 @@
     }
 
     p {
-      text-align: justify;
-      text-justify: auto;
-      -ms-hyphens: auto;
-      -webkit-hyphens: auto;
-      hyphens: auto;
+      text-align: left;
+      -ms-hyphens: none;
+      -webkit-hyphens: none;
+      hyphens: none;
     }
   }
 
   .post {
     .post-title {
-      margin-bottom: 0.75em;
+      margin-bottom: 1.6rem;
     }
 
     .post-meta {
-      i {
-        text-align: center;
-        width: 1.6rem;
-        margin-left: 0;
-        margin-right: 0.5rem;
-      }
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: $text-secondary;
 
       .date {
-        .posted-on {
-          margin-left: 0;
-          margin-right: 1.5rem;
-        }
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
       }
 
+      .categories,
+      .authors,
       .tags {
-        .tag {
-          display: inline-block;
-          padding: 0.3rem 0.6rem;
-          background-color: $alt-bg-color;
-          border-radius: 0.6rem;
-          line-height: 1.5em;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
 
-          a {
-            color: $fg-color;
-          }
+      .separator {
+        color: $text-muted;
+      }
 
-          a:active {
-            color: $fg-color;
-          }
+      .tags .tag {
+        display: inline;
+        padding: 0;
+        background-color: transparent;
+        border-radius: 0;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        font-weight: 400;
+
+        &:hover,
+        &:focus {
+          color: $link-color;
         }
       }
     }
   }
 
   figure {
-    margin: 0;
+    margin: 2.4rem 0;
     padding: 0;
   }
 
   figcaption p {
     text-align: center;
-    font-style: italic;
-    font-size: 1.6rem;
-    margin: 0;
+    font-style: normal;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: $text-secondary;
+    margin: 8px 0 0;
   }
 }
 
@@ -124,6 +144,30 @@
 }
 
 .list {
+  h2 {
+    margin-top: 4.8rem;
+
+    @media only screen and (max-width: 768px) {
+      margin-top: 4rem;
+    }
+  }
+
+  h3 {
+    margin-top: 4rem;
+
+    @media only screen and (max-width: 768px) {
+      margin-top: 3.2rem;
+    }
+  }
+
+  em {
+    font-style: normal;
+    font-weight: 400;
+    color: $text-secondary;
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
   ul {
     margin: 3.2rem 0 3.2rem 0;
     list-style: none;
@@ -131,6 +175,7 @@
 
     li {
       font-size: 1.8rem;
+      align-items: baseline;
 
       @media only screen and (max-width: 768px) {
         margin: 1.6rem 0 1.6rem 0;
@@ -139,22 +184,28 @@
       .date {
         display: inline-block;
         flex: 1;
-        width: 20rem;
+        width: 18rem;
         text-align: right;
-        margin-right: 3rem;
+        margin-right: 2.4rem;
+        font-size: 1.4rem;
+        line-height: 1.5;
+        color: $text-secondary;
 
         @media only screen and (max-width: 768px) {
           display: block;
           text-align: left;
+          margin-right: 0;
+          margin-bottom: 4px;
         }
       }
 
       .title {
         font-size: 1.8rem;
+        line-height: 1.5;
         flex: 2;
         color: $fg-color;
         font-family: $font-family;
-        font-weight: 700;
+        font-weight: 500;
 
         &:hover,
         &:focus {
@@ -183,13 +234,13 @@
 
     h1 {
       margin-top: 2rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 8px;
     }
 
     h2 {
-      margin-top: 1rem;
-      margin-bottom: 0.5rem;
-      font-size: 2.4rem;
+      margin-top: 1.6rem;
+      margin-bottom: 8px;
+      font-size: 2.2rem;
 
       @media only screen and (max-width: 768px) {
         font-size: 2rem;
@@ -198,7 +249,7 @@
 
     ul {
       list-style: none;
-      margin: 3rem 0 1rem 0;
+      margin: 3.2rem 0 1.6rem 0;
       padding: 0;
       cursor: pointer;
 
@@ -208,9 +259,8 @@
 
         a {
           color: $fg-color;
-          text-transform: uppercase;
-          margin-left: 1rem;
-          margin-right: 1rem;
+          margin-left: 1.2rem;
+          margin-right: 1.2rem;
           font-size: 1.6rem;
 
           &:hover,
@@ -219,7 +269,7 @@
           }
 
           @media only screen and (max-width: 768px) {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
           }
         }
       }
@@ -231,7 +281,7 @@
 
     h1 {
       margin-top: 2rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 8px;
       font-size: 4.6rem;
 
       @media only screen and (max-width: 768px) {

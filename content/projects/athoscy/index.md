@@ -6,24 +6,18 @@ tags = ["SvelteKit", "Google Sheets API"]
 categories = ["Full Stack", "Personal"]
 +++
 
-# AthosCy
-
-**Showcase Website for Church Products**
-
-## Overview
-
 AthosCy is a showcase website built for a company selling ecclesiastical products. The project demonstrates how to build a functional e-commerce-style catalog without the complexity of a traditional database.
 
-## Key Features
+## Key features
 
-- **Product Catalog** - Beautiful display of church products
-- **Google Sheets Backend** - Uses Google Sheets as a database
-- **Easy Updates** - Client can update products via familiar spreadsheet interface
-- **Modern UX** - SvelteKit for fast, responsive pages
+- **Product catalog** - Displays church products
+- **Google Sheets backend** - Uses Google Sheets as a database
+- **Easy updates** - Client can update products via familiar spreadsheet interface
+- **Fast pages** - SvelteKit for responsive pages
 
-## Technical Innovation
+## Technical innovation
 
-### Google Sheets as Database
+### Google Sheets as database
 
 Instead of setting up a traditional database:
 1. Product data lives in a Google Sheet
@@ -47,6 +41,6 @@ This approach is perfect for clients who:
 
 - [Live Demo](https://athoscy.vercel.app/)
 
-## Use Case
+## Use case
 
 Built for a small business that needed an online presence but didn't want the overhead of a full e-commerce platform. The Google Sheets approach gives them the flexibility to manage their catalog without technical assistance.

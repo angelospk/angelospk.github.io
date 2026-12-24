@@ -7,26 +7,20 @@ categories = ["fullstack"]
 weight = 10
 +++
 
-# OpenCouncil
-
-**Active Maintainer & Google Summer of Code 2026 Contributor**
-
-## Overview
-
 Keeps OpenCouncil, the open-source platform that makes Greek municipal council meetings searchable, working for the people who review its transcripts. Maintainer of the Next.js platform (Schema Labs) and Google Summer of Code 2026 contributor on Greek speech-to-text, so reviewers fix fewer errors by hand.
 
-### The Problem
+## The problem
 
 Council meeting transcripts are produced by automatic speech recognition, and reviewers
 spend a lot of time correcting the same recurring errors before the text is usable.
 
-### The Approach
+## The approach
 
 Fine-tune an open-source ASR model (Whisper) on municipal council speech, add LLM
 post-correction, and measure the error rate before and after, alongside ongoing maintenance
 work on the Next.js platform.
 
-## Key Work
+## Key work
 
 - **GSoC 2026 — Greek ASR fine-tuning:** fine-tuning Whisper on council speech with LLM
   post-correction to lower transcription error rates and manual review effort.
