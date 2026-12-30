@@ -1,55 +1,39 @@
-# Angelos Papamichail - Personal Website
+# angelospk.github.io
 
-This is my personal website and blog built with [Hugo](https://gohugo.io/) using the [Hugo Coder](https://themes.gohugo.io/themes/hugo-coder/) theme.
+Personal website and blog for Angelos Papamichail, built with [Hugo](https://gohugo.io/) and a vendored copy of the [Hugo Coder](https://themes.gohugo.io/themes/hugo-coder/) theme, deployed to GitHub Pages.
+
+The repository also includes a Ruby CV pipeline (`cv/`) that generates a tailored 1-page PDF CV from the same structured YAML data (`data/portfolio/*.yaml`) used to render `/cv/` on the site.
 
 ## Local Development
 
-### Prerequisites
+Prerequisites: [Hugo Extended](https://gohugo.io/installation/) and Git.
 
-- [Hugo Extended](https://gohugo.io/installation/) (v0.80.0 or newer)
-- [Git](https://git-scm.com/)
+```bash
+git clone https://github.com/angelospk/angelospk.github.io.git
+cd angelospk.github.io
+hugo server -D
+```
 
-### Setup
+The site will be available at `http://localhost:1313/`.
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/angelospk/angelospk.github.io.git
-   cd angelospk.github.io
-   ```
+## Repository Layout
 
-2. Start the Hugo development server:
-   ```bash
-   hugo server -D
-   ```
+- `hugo.toml`: Site configuration and navigation menu.
+- `content/`: Pages for `about/`, `contact/`, `cv/`, `posts/`, and `projects/`.
+- `data/portfolio/`: Structured YAML source of truth for projects, experience, and skills.
+- `themes/hugo-coder/`: Vendored theme files (not a git submodule).
+- `cv/`: Ruby scripts (`generate_tailored_cv.rb`, `ranking.rb`) and tests (`*_test.rb`) that build `cv/angelos-papamichail-cv.pdf`.
+- `.github/workflows/hugo.yml`: Builds and deploys the Hugo site to GitHub Pages on push to `main`.
+- `.github/workflows/generate-cv.yml`: Regenerates the PDF CV when portfolio data or CV scripts change.
 
-3. Open your browser and navigate to http://localhost:1313/
+## Building Manually
 
-## Deployment to GitHub Pages
+```bash
+hugo --minify
+```
 
-This site is configured to be deployed to GitHub Pages. Here's how to deploy it:
-
-### Manual Deployment
-
-1. Build the site:
-   ```bash
-   hugo --minify
-   ```
-
-2. The generated files will be in the `public` directory. You can then push these files to the `gh-pages` branch of your repository.
-
-### Automated Deployment with GitHub Actions
-
-This repository is set up to automatically deploy to GitHub Pages using GitHub Actions whenever changes are pushed to the main branch.
-
-The workflow file is located at `.github/workflows/hugo.yml`.
-
-## Customization
-
-- Configuration: Edit the `hugo.toml` file to customize site settings.
-- Content: Add or modify content in the `content` directory.
-- Theme: The Hugo Coder theme is vendored in `themes/hugo-coder` (plain files, not a submodule).
-- CV: `content/cv` is rendered from `data/portfolio/*.yaml`, the same data `cv/generate_tailored_cv.rb` turns into the PDF.
+Output is written to `public/`.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+MIT
