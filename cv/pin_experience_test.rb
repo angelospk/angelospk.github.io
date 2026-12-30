@@ -50,7 +50,7 @@ class PinExperienceTest < Minitest::Test
   def test_a_pin_takes_the_first_slot
     _, typ, = generate_exp(pins: "gsoc-opencouncil")
     titles = selected_experience(typ)
-    assert_match(/GSoC|AI Engineer/, titles.first)
+    assert_match(/GSoC|Google Summer of Code|AI Engineer/, titles.first)
     assert_equal 4, titles.length
   end
 
@@ -64,7 +64,7 @@ class PinExperienceTest < Minitest::Test
     _, typ, = generate_exp(pins: "haf-military,gsoc-opencouncil")
     titles = selected_experience(typ)
     assert_match(/Military/, titles[0])
-    assert_match(/GSoC|AI Engineer/, titles[1])
+    assert_match(/GSoC|Google Summer of Code|AI Engineer/, titles[1])
   end
 
   def test_an_unknown_id_is_an_error_not_a_silent_drop
@@ -144,7 +144,7 @@ class DuplicatePinTest < Minitest::Test
   def test_a_repeated_experience_id_is_deduplicated
     _, typ, = generate_exp(pins: "gsoc-opencouncil,gsoc-opencouncil")
     titles = selected_experience(typ)
-    assert_match(/GSoC|AI Engineer/, titles.first)
+    assert_match(/GSoC|Google Summer of Code|AI Engineer/, titles.first)
     assert_equal titles.uniq, titles
   end
 end

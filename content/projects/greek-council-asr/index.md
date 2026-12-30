@@ -1,37 +1,41 @@
 ---
-title: Greek Council Speech Recognition
-description: Greek speech recognition with reproducible evaluation
+title: OpenCouncil — Greek Council Speech Recognition & Platform (GSoC 2026)
+description: Greek speech recognition benchmark, published Whisper LoRA, statistical evaluation, and 20 merged platform PRs
 weight: 10
+aliases:
+- /projects/opencouncil/
 tags:
 - Python
 - Whisper
 - LoRA / PEFT
 - PyTorch
 - CTranslate2
-- Serverless GPU
+- Next.js
+- TypeScript
+- Prisma
 - Statistical evaluation
 categories:
 - ai
+- fullstack
 ---
 
-Fewer hand corrections for the volunteers who review Greek council transcripts: a Whisper LoRA model trained and published for OpenCouncil during Google Summer of Code 2026. Built the evaluation that decides whether a new model earns its place in production. Deliverable submitted in August 2026; research continues.
+Google Summer of Code 2026 contribution (coding period May–Aug 2026) and open-source platform work (Feb–Oct 2026) on **OpenCouncil** (Schema Labs / GFOSS), the open-source platform that makes Greek municipal council meetings searchable. Aimed at reducing manual transcript corrections through measurable ASR benchmarking, open model fine-tuning, and reproducible statistical evaluation.
 
 ## The problem
 
-Council transcripts need human correction. Model changes must preserve speech and be evaluated consistently before they can justify a change to the transcription workflow.
+Municipal council transcripts require hours of manual review because general-purpose speech models struggle with room acoustics, overlapping speech, Greek legal terminology, and local names. Any change to the transcription model or provider has to survive a fair, held-out comparison before touching production.
 
 ## What I built
 
-Curated correction pairs, trained Whisper LoRA adapters, built a review interface and compared systems on fixed audio through a controlled decoder. The August 23 held-out evaluation covered 391 windows from 117 meetings. The newer adapter reduced deletion rate from 0.0525 to 0.0313, but its WER difference of -0.0040 had a 95% confidence interval crossing zero, so it was not promoted.
-
-## Implementation
-
-- Published a Whisper LoRA model and built reproducible evaluation with fixed audio, model hashes and meeting-clustered confidence intervals.
-- Evaluated two adapters on 391 held-out windows from 117 meetings; reduced deletion rate from 5.25% to 3.13%, while the overall WER change remained inconclusive.
-- Kept the incumbent adapter when the replacement failed its predeclared promotion rule; documented the tradeoff between deletions, insertions and substitutions.
-- Built dataset review tooling and a GPU serving path with word timestamps and model-version metadata.
+- **Provider benchmark with production impact:** Benchmarked open and closed ASR providers on aligned Greek council recordings, driving OpenCouncil's switch from Gladia (0.2085 WER) to Scribe v2 (0.1377 WER — **34% fewer word errors**).
+- **Dataset curation & review tooling:** Built a human-in-the-loop web review tool to filter acoustic and entity errors from cosmetic punctuation edits. Reviewed 10,000+ stored corrections and curated ~5,000 high-signal audio-text pairs across 544 speakers and 10 Greek cities.
+- **Published Whisper LoRA model:** Trained and published [`opencouncil/whisper-large-v3-el-council-lora`](https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora) (0.1795 WER), outperforming both open-source `whisper-large-v3` (0.1988) and `gpt-4o-transcribe` (0.1937), with a GPU serving path returning word timestamps and model-version metadata.
+- **Disciplined statistical promotion gate:** Built reproducible evaluation with fixed audio, model hashes, and meeting-clustered confidence intervals. On the August 23 held-out set (391 windows from 117 meetings), a candidate adapter reduced deletion rate from **5.25% to 3.13%**, but its overall WER difference (-0.0040) had a 95% confidence interval crossing zero — so it was held back from production and documented rather than oversold.
+- **Full-stack platform contributions (20 merged PRs):** Across `schemalabz/opencouncil` (Next.js, React, TypeScript, Prisma/PostgreSQL), parallelized server-side fetches, shipped a public utterance-context API, live-broadcast embed cards, and search term highlighting, and fixed hydration, Turbopack, and data-integrity bugs.
 
 ## Links
 
-- [Model](https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora)
-- [GitHub](https://github.com/eellak/gsoc2026-opencouncil-stt)
+- [Hugging Face Model](https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora)
+- [GSoC Repository](https://github.com/eellak/gsoc2026-opencouncil-stt)
+- [OpenCouncil Platform Repository](https://github.com/schemalabz/opencouncil)
+- [Blog post: Teaching a machine to hear a Greek municipal council](/posts/greek-asr-finetuning/)

@@ -41,7 +41,7 @@ class OverlayTest < Minitest::Test
   def test_no_overlay_leaves_the_cv_alone
     status, typ, = generate_with(nil)
     assert_predicate status, :success?
-    assert_includes typ, "Full-stack developer with experience"
+    assert_includes typ, "Full-stack and Applied AI engineer"
   end
 
   def test_a_patch_rewrites_an_existing_entry_without_adding_one

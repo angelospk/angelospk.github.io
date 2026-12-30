@@ -1,12 +1,14 @@
 <section class="container portfolio">
   <div class="intro">
     <div>
-      <h1>I build full-stack products with applied AI inside.</h1>
+      <h1>I build and ship full-stack products, from Greek speech recognition to live transit maps.</h1>
+      <p class="lead">MEng engineer (AUTH) working in Python, Go, and TypeScript. I built <a href="https://staseis.gr">Staseis</a> across 30 Greek cities, put <a href="https://unitrip.gr">UniTrip.gr</a>'s group bookings and card payments online, and contributed to OpenCouncil in Google Summer of Code 2026.</p>
       <div class="links">
         <a href="{{ relref . "/cv" }}">View CV</a>
         {{ range sort .Site.Params.social "weight" }}
           <a href="{{ .url }}">{{ .name }}</a>
         {{ end }}
+        <a href="mailto:angelos.papamichail@gmail.com">Email</a>
       </div>
     </div>
     {{ with .Site.GetPage "/posts/voice-appointment-finder" }}
@@ -20,33 +22,52 @@
           <span>dates: <b>next week</b></span>
           <span>intent in <b>~0.6 s</b></span>
         </p>
-        <p>My prototype turns a spoken request into a list of nearby doctors with open appointments.</p>
+        <p>Private voice-to-action prototype over Greece's public health catalogue: streaming Greek STT, typed LLM intent, deterministic engine, and concurrent Go aggregator. Fixing routing bugs raised a 64-utterance eval from 168 to 188 of 192 checks (49/49 specialty match), and streaming doctor results cut first-card latency from 3.4 s to 260 ms.</p>
         <div class="links">
           <a href="{{ .Params.demo }}">Watch demo</a>
           <a href="{{ .RelPermalink }}">How it works</a>
+          <a href="{{ relref . "/projects/find-doctors-server" }}">Go aggregator</a>
         </div>
       </div>
     {{ end }}
   </div>
-  <div class="work">
-    <h2><a href="{{ relref . "/projects/greek-council-asr" }}">OpenCouncil <span aria-hidden="true">→</span></a></h2>
-    <p>During Google Summer of Code, I tested Whisper on Greek council recordings. The new model skipped fewer words. The overall error rate was too close to justify switching.</p>
-  </div>
+
   <div class="work">
     <h2><a href="{{ relref . "/projects/staseis" }}">Staseis <span aria-hidden="true">→</span></a></h2>
-    <p>I built a live transit map for Athens and Thessaloniki. One Go API serves both the web map and the Android app.</p>
+    <p>Live public-transport map (<a href="https://staseis.gr">staseis.gr</a>), keyless Go API (<code>staseis-rt</code>), and Flutter app on Android and iPhone covering 30 Greek cities. Serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare; because Athens's transit endpoint timed out for five cloud providers, Athens runs in Docker on a home machine behind a Cloudflare Tunnel. An offline-evaluated motion model cut median between-fix GPS error from 225 m to 122 m. <a href="{{ relref . "/posts/staseis" }}">Launch post</a></p>
   </div>
+
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/unitrip" }}">UniTrip.gr <span aria-hidden="true">→</span></a></h2>
+    <p>Production group-travel booking platform built from scratch with SvelteKit, TypeScript, and PocketBase. Multi-step group bookings, Viva card payments and webhooks, shareable links so friends can join an existing paid booking, QR/UTM campaign attribution through checkout, and a realtime admin panel.</p>
+  </div>
+
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/greek-council-asr" }}">OpenCouncil · GSoC 2026 <span aria-hidden="true">→</span></a></h2>
+    <p>20 merged PRs on the Next.js/TypeScript/Prisma platform plus Greek speech recognition. Built the council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), published a Hugging Face Whisper LoRA beating <code>whisper-large-v3</code> and <code>gpt-4o-transcribe</code>, and held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows) when meeting-clustered confidence intervals showed inconclusive WER gains.</p>
+  </div>
+
+  <div class="work">
+    <h2>Applied AI &amp; agentic tooling</h2>
+    <p>
+      <a href="{{ relref . "/projects/brain" }}">Brain</a> — local-first Markdown + LanceDB RAG over my own notes with Telegram human-in-the-loop approvals (15 phases, 1,062 offline tests). ·
+      <a href="{{ relref . "/projects/codex-bridge" }}">Codex Bridge</a> — fail-closed multi-agent job queue and sandbox (1,000+ jobs executed, 4,800 lines of tests). ·
+      <a href="{{ relref . "/projects/dictation-stack" }}">DictationBar, soniox-core &amp; Foni</a> — daily-driver Greek/English voice dictation across macOS (Swift + Go WebSocket) and iOS (Flutter + Go gateway behind Tailscale Serve).
+    </p>
+  </div>
+
   <a href="{{ relref . "/projects" }}">All projects →</a>
 </section>
 <style>
   .portfolio { padding-block: 16px; line-height: 1.6; }
   .portfolio .intro, .portfolio .work { display: grid; align-items: center; gap: 40px; }
   .portfolio .intro { grid-template-columns: 1.1fr 1fr; margin-bottom: 40px; }
-  .portfolio h1 { margin: 0 0 28px; font-size: clamp(3.6rem, 5.2vw, 5.2rem); font-weight: 600; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+  .portfolio h1 { margin: 0 0 20px; font-size: clamp(3.6rem, 5.2vw, 5.2rem); font-weight: 600; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+  .portfolio .lead { margin: 0 0 24px; color: var(--fg-secondary, inherit); }
   .portfolio h2 { color: inherit; margin: 0; font-size: 2rem; font-weight: 500; }
   .portfolio p { margin: 0; }
   .portfolio .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .portfolio .links a, .portfolio h2 a, section.portfolio > a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .portfolio .links a, .portfolio h2 a, section.portfolio > a, .portfolio .lead a, .portfolio .work p a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .portfolio a:hover, .portfolio a:focus-visible { text-decoration-thickness: 2px; }
   .portfolio .voice { background: #103f3b; color: #f3fcf7; padding: 24px; border-radius: 16px; }
   .portfolio .voice h2 { margin: 0; }
@@ -57,7 +78,7 @@
   .portfolio .wave i:nth-child(4n) { height: 24px; }
   .portfolio .wave i:nth-child(5n) { height: 12px; }
   .portfolio .wave i:nth-child(7n) { height: 20px; }
-  .portfolio .intent { display: flex; flex-direction: column; gap: 4px; font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 1.4rem; line-height: 1.6; background: #0a2b28; border-radius: 8px; padding: 12px; margin: 0 0 16px; }
+  .portfolio .intent { display: flex; flex-direction: column; gap: 4px; font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 1.4rem; line-height: 1.6; background: #0a2b28; border-radius: 8px; padding: 12px; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
   .portfolio .intent span { padding: 0; }
   .portfolio .intent b { color: #bcf5cf; font-weight: 500; }
   .portfolio .voice .links { margin-top: 20px; }
@@ -66,7 +87,7 @@
   .portfolio .voice a:focus-visible { outline-color: #bcf5cf; }
   .portfolio .voice .links a:first-child { padding: 12px 16px; background: #bcf5cf; color: #103f3b; border-radius: 8px; text-decoration: none; font-weight: 500; }
   .portfolio .voice .links a:first-child:hover { background: #95e9b2; }
-  .portfolio .work { grid-template-columns: 20rem 1fr; border-top: 1px solid var(--border); padding: 24px 0; align-items: baseline; }
+  .portfolio .work { grid-template-columns: 20rem 1fr; border-top: 1px solid var(--border); padding: 24px 0; align-items: baseline; font-variant-numeric: tabular-nums; }
   @media (min-width: 761px) {
     .portfolio { padding-block: 48px; }
   }
@@ -76,7 +97,7 @@
   @media (max-width: 760px) {
     .portfolio .intro, .portfolio .work { grid-template-columns: 1fr; gap: 16px; }
     .portfolio .intro { gap: 32px; margin-bottom: 32px; }
-    .portfolio h1 { margin-bottom: 24px; }
+    .portfolio h1 { margin-bottom: 20px; }
     .portfolio .voice { padding: 20px; }
     .portfolio .voice p[lang] { font-size: 2rem; }
   }

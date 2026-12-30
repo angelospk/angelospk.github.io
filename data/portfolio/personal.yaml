@@ -5,26 +5,26 @@
 profile:
   name: "Angelos Papamichail"
   email: "angelos.papamichail@gmail.com"
-  tagline: "Software Engineer | Applied AI & Business Automation"
+  tagline: "Full-Stack & Applied AI Engineer"
   location: "Thessaloniki, Greece"
   
   # Short summary - will be used for CV headers
   summary: |
-    Software engineer (MEng Electrical and Computer Engineering) who builds tools for everyday operations: online bookings and payments, appointment search, ERP data entry, transcript review and digital-skills training. Python, Go and TypeScript, from requirements to deployment. Google Summer of Code 2026 contributor to OpenCouncil.
+    Full-stack and Applied AI engineer (MEng, Electrical and Computer Engineering) working in Python, Go, and TypeScript. Built Staseis, a live transit API, web map, and mobile app covering 30 Greek cities, and UniTrip.gr's production booking and payment system. Google Summer of Code 2026 contributor to OpenCouncil (20 merged PRs; Greek ASR benchmark cutting WER 34%; published Whisper LoRA). Seeking a full-stack or applied AI role in a small product team.
 
   # Longer about text - for the website
   about: |
-    I build software around the work people need to get done. At an agricultural
-    cooperative, that meant automating repeated ERP data entry and documenting
-    procedures for staff. For UniTrip, it meant booking, payment and back-office
-    workflows that a travel business could operate.
+    I build software end to end: concurrent backends, web and mobile interfaces,
+    deployment, and the unglamorous operational parts—payments, admin tools, and
+    evaluations that tell you whether a model actually helps.
 
-    My recent work includes Greek speech-recognition research for OpenCouncil,
-    a photo-to-embroidery desktop workflow and interactive digital-skills lessons
-    for older adults. I care about the handover as much as the implementation:
-    someone should be able to use the result and understand its limits.
+    Recent work includes Staseis (live public-transport map, keyless Go API, and
+    Flutter mobile app across 30 Greek cities), UniTrip.gr (production group-travel
+    bookings and Viva card payments), Google Summer of Code 2026 with OpenCouncil
+    (20 merged PRs, Greek ASR provider benchmark, published Whisper LoRA), and
+    daily-driver AI/agentic tooling (Brain, Codex Bridge, voice dictation).
 
-    Outside software, I teach digital skills, subtitle films, play piano and swim.
+    Outside work, I teach digital skills, subtitle films, play piano, and swim.
 
   social:
     github: "https://github.com/angelospk"

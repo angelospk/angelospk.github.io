@@ -19,6 +19,9 @@ options = {
   pin_projects: nil,
   max_projects: nil,
   projects_first: false,
+  grouped_skills: false,
+  no_certs: false,
+  no_focus: false,
   explain: false
 }
 
@@ -43,6 +46,9 @@ OptionParser.new do |parser|
             "                                     second page carrying nothing but Certifications. Dropping one project is the\n"\
             "                                     cheapest way back.") { |v| options[:max_projects] = v }
   parser.on("--projects-first", "Put Selected Projects above Experience") { options[:projects_first] = true }
+  parser.on("--grouped-skills", "Render skills grouped by category (Languages, Frameworks, AI & Speech, Infrastructure)") { options[:grouped_skills] = true }
+  parser.on("--no-certs", "Omit Certifications and render Languages + Military service cleanly on one line") { options[:no_certs] = true }
+  parser.on("--no-focus", "Do not append a 'Focus: ...' suffix to the summary") { options[:no_focus] = true }
   parser.on("--explain-ranking", "Print project scores and matched terms to stderr") { options[:explain] = true }
 end.parse!
 
@@ -460,33 +466,43 @@ if options[:explain]
 end
 
 skill_groups = skills["skills"] || {}
-flat_skills = skill_groups.values.flatten.map { |s| s["name"] }.compact
+group_lists = %w[programming frameworks devops other].map do |key|
+  array(skill_groups[key]).map { |s| s["name"] }.compact
+end
+# Interleave groups round-robin for the fallback order so unhit CVs still surface
+# DevOps/Infrastructure and AI/ML skills instead of truncating after web frameworks.
+max_group_len = group_lists.map(&:length).max || 0
+interleaved_skills = (0...max_group_len).flat_map { |i| group_lists.map { |g| g[i] }.compact }.uniq
+flat_skills = skill_groups.values.flatten.map { |s| s["name"] }.compact.uniq
+interleaved_index = interleaved_skills.each_with_index.to_h
+
 # One ranking feeds both the Skills list and the "Focus:" line. They used to differ: Skills
 # matched the short keyword list by substring and sorted unstably, so a skill the summary
 # called out (Go) could be missing from the list while Hugo and Astro were in it. Ties go
-# to the shorter name, then to the order in skills.yaml, and with no target at all the
-# yaml order stands.
+# to the shorter name, then to the interleaved group order.
 ctx_norm = normalize(context)
 skill_hits_by_name = flat_skills.to_h { |skill| [skill, skill_hits(skill_needles(skill), ctx_norm, context)] }
-skill_rank = flat_skills.each_with_index.sort_by do |skill, index|
+skill_rank = flat_skills.sort_by do |skill|
   hits = skill_hits_by_name[skill]
-  [-hits, hits.positive? ? skill.length : 0, index]
-end.map(&:first).uniq
+  [-hits, hits.positive? ? skill.length : 0, interleaved_index.fetch(skill, flat_skills.length)]
+end.uniq
 ordered_skills = skill_rank.first(16)
 
-# The default summary sells a full-stack web developer. When the overlay supplies one
-# (`summary: {en:, el:}`) it wins: the same person is a different headline depending on
-# whether the target is a web role or an applied-AI one, and only the CV needs to know.
+# The default summary comes from data/portfolio/personal.yaml (profile.summary) when
+# no overlay overrides it. When an overlay supplies one (`summary: {en:, el:}`), it wins.
 overlay_summary = (overlay["summary"] || {})[language]
+profile_summary = profile["summary"].to_s.strip.gsub(/\s+/, " ")
 summary = if overlay_summary && !overlay_summary.to_s.strip.empty?
             overlay_summary.to_s.strip.gsub(/\s+/, " ")
           elsif language == "el"
-            "Full-stack developer με εμπειρία σε SvelteKit, Go, Python, data-driven εφαρμογές και end-to-end product delivery. Χτίζω πρακτικά web προϊόντα από τη βάση δεδομένων και το backend μέχρι το frontend, deployment και operations."
+            "Full-stack & Applied AI engineer (MEng ΗΜΜΥ ΑΠΘ) με εμπειρία σε Python, Go και TypeScript. Έχτισα το Staseis (ζωντανό transit API, web map και Flutter app), το σύστημα κρατήσεων/πληρωμών του UniTrip.gr και συνεισέφερα στο OpenCouncil (GSoC 2026)."
+          elsif !profile_summary.empty?
+            profile_summary
           else
             "Full-stack developer with experience in SvelteKit, Go, Python, data-driven applications, and end-to-end product delivery. I build practical web products from database and backend design through frontend, deployment, and operations."
           end
 
-if context.strip.length.positive?
+if !options[:no_focus] && context.strip.length.positive?
   # Focus terms are the candidate's own skills that the posting actually asks for,
   # ranked by how often the posting mentions them. Ranking raw posting words instead
   # surfaces whatever the ad happens to open with ("Focus: exness, not, just").
@@ -580,7 +596,20 @@ project_lines_out << ""
 lines.concat(options[:projects_first] ? project_lines_out + experience_lines : experience_lines + project_lines_out)
 
 lines << "#section(\"#{labels[:skills]}\")"
-lines << typst_escape(ordered_skills.join(" | "))
+if options[:grouped_skills]
+  grouped_defs = [
+    ["Languages", array(skill_groups["programming"]).map { |s| s["name"] }.compact.first(6)],
+    ["Frameworks & Data", array(skill_groups["frameworks"]).map { |s| s["name"] }.compact.first(9)],
+    ["AI & Speech", array(skill_groups["other"]).map { |s| s["name"] }.compact.first(7)],
+    ["Infrastructure", array(skill_groups["devops"]).map { |s| s["name"] }.compact.first(6)]
+  ]
+  grouped_lines = grouped_defs.reject { |_, items| items.empty? }.map do |group_label, items|
+    "#text(weight: \"bold\")[#{typst_escape_content(group_label)}:] #{typst_escape(items.join(", "))}"
+  end
+  lines << grouped_lines.join(" \\\n")
+else
+  lines << typst_escape(ordered_skills.join(" | "))
+end
 lines << ""
 
 lines << "#section(\"#{labels[:education]}\")"
@@ -611,13 +640,24 @@ military_note = if military
                   "#{label}: #{status} (#{[org, years.delete(" ")].reject(&:empty?).join(", ")})"
                 end
 
-certifications = array(education["certifications"]).first(4)
-unless certifications.empty? && military_note.nil?
-  lines << ""
-  lines << "#section(\"#{labels[:certifications]}\")"
-  cert_line = certifications.map { |cert| "#{cert["name"]} (#{cert["issuer"]})" }
-                            .push(military_note).compact.join(" | ")
-  lines << typst_escape(cert_line)
+if options[:no_certs]
+  langs = array(personal["languages"]).map { |l| "#{l["name"]} (#{l["level"]})" }
+  footer_bits = []
+  footer_bits << "Languages: #{langs.join(", ")}" unless langs.empty?
+  footer_bits << military_note if military_note
+  unless footer_bits.empty?
+    lines << "#v(0.18em)"
+    lines << "#text(size: 8.2pt)[#{typst_escape(footer_bits.join(" | "))}]"
+  end
+else
+  certifications = array(education["certifications"]).first(4)
+  unless certifications.empty? && military_note.nil?
+    lines << ""
+    lines << "#section(\"#{labels[:certifications]}\")"
+    cert_line = certifications.map { |cert| "#{cert["name"]} (#{cert["issuer"]})" }
+                              .push(military_note).compact.join(" | ")
+    lines << typst_escape(cert_line)
+  end
 end
 
 FileUtils.mkdir_p(options[:output_dir])
