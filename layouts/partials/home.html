@@ -34,7 +34,7 @@
 
   <div class="work">
     <h2><a href="{{ relref . "/projects/staseis" }}">Staseis <span aria-hidden="true">→</span></a></h2>
-    <p>Live public-transport map (<a href="https://staseis.gr">staseis.gr</a>), keyless Go API (<code>staseis-rt</code>), and Flutter app on Android and iPhone covering 30 Greek cities. Serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare; because Athens's transit endpoint timed out for five cloud providers, Athens runs in Docker on a home machine behind a Cloudflare Tunnel. An offline-evaluated motion model cut median between-fix GPS error from 225 m to 122 m. <a href="{{ relref . "/posts/staseis" }}">Launch post</a></p>
+    <p>Live public-transport map (<a href="https://staseis.gr">staseis.gr</a>), keyless Go API (<code>staseis-rt</code>), and Flutter app on Android and iOS covering 30 Greek cities. Serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare; Athens originally ran on a home machine behind a Cloudflare Tunnel when OASA timed out five cloud providers, and later migrated to an Oracle ARM VM after verifying 99.66% reachability (keeping the home node as rollback). An offline-evaluated motion model cut median between-fix GPS error from 225 m to 122 m. <a href="{{ relref . "/posts/staseis" }}">Launch post</a></p>
   </div>
 
   <div class="work">

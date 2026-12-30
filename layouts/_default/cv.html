@@ -40,7 +40,21 @@
     {{ range .Params.projects }}
       {{ $id := . }}
       {{ range where $d.projects "id" $id }}
-        <h3><a href="{{ printf "projects/%s/" $id | relURL }}">{{ .title }}</a></h3>
+        {{ $href := "" }}
+        {{ $aliasTarget := printf "/projects/%s/" $id }}
+        {{ with $.Site.GetPage (printf "/projects/%s" $id) }}
+          {{ $href = .RelPermalink }}
+        {{ else }}
+          {{ range $.Site.RegularPages }}
+            {{ if in .Aliases $aliasTarget }}
+              {{ $href = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ if and (not $href) .links }}
+          {{ $href = (index .links 0).url }}
+        {{ end }}
+        <h3>{{ if $href }}<a href="{{ $href }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
         <p>{{ .description }}</p>
         <p class="cv-meta">{{ delimit .technologies ", " }}</p>
       {{ else }}

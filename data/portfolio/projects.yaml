@@ -361,14 +361,14 @@
     end:
   description: >-
     Shows buses, trolleys, metro, tram and suburban rail live on one map, with arrivals
-    at every stop, a trip planner and alerts. Live in Athens and Thessaloniki. A Go
-    backend turns each city's telematics into a keyless JSON API and GTFS-Realtime
-    feeds; a Svelte web map and a Flutter Android app read from it. Started in Athens
-    as a Go port of foivospro/athens-gtfs-realtime.
+    at every stop, a trip planner and alerts across 30 Greek cities (Athens, Thessaloniki,
+    and 28 citybus.gr cities). A Go backend turns each city's telematics into a keyless
+    JSON API and GTFS-Realtime feeds; a Svelte web map and Flutter apps on Android and
+    iOS read from it. Started in Athens as a Go port of foivospro/athens-gtfs-realtime.
   context:
     problem: |
       Greek transit operators publish GPS positions only through undocumented endpoints
-      (in Athens, one route per request, and no answer to data-centre addresses), so
+      (in Athens, one route per request, and timed out for five cloud providers), so
       there was no way to see a whole network at once or to build apps on it.
     solution: |
       One Go binary runs one instance per city. It polls every active route under a
@@ -378,8 +378,8 @@
       app closed.
   highlights:
   - text: One backend, one instance per city
-    detail: Athens (OASA, STASY, Proastiakos) and Thessaloniki (OASTH, OSETH, GTFS from
-      data.gov.gr); a problem in one city never stops another.
+    detail: Athens (OASA, STASY, Proastiakos), Thessaloniki (OASTH, OSETH, GTFS from
+      data.gov.gr), and 28 citybus.gr cities; a problem in one city never stops another.
   - text: Whole-network polling under one budget
     detail: In Athens, at most 6 requests per second to OASA in total, evenly spaced, with
       backoff; a 403 or 429 stops all requests for 10 minutes.
@@ -394,8 +394,8 @@
       to 122 m on held-out fixes; each city has public pages for arrival accuracy and the
       slowest lines.
   - text: Three clients, one API
-    detail: Svelte 5 + MapLibre web map with web-push and Telegram alerts; Flutter app with
-      background alerts, lock-screen live card and home-screen widgets.
+    detail: Svelte 5 + MapLibre web map with web-push and Telegram alerts; Flutter app
+      (Android & iOS) with background alerts, lock-screen live card and home-screen widgets.
   links:
   - url: https://staseis.gr
     label: Live Map

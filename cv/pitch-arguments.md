@@ -53,11 +53,14 @@ evaluation, and the boring glue around it.
 
 ## Voice / speech AI
 
-Most of what I built this year has a microphone in it. For Google Summer of Code I'm
-fine-tuning Whisper on Greek municipal council speech with an LLM post-correction pass.
-Aloud is my voice-to-action assistant: you say "find me a cardiologist next week" in Greek
-and it actually runs the search, on top of a Go aggregator I wrote for public-health
-appointments. The engine is deterministic and testable; the Go port is verified
+Most of what I built this year has a microphone in it. In Google Summer of Code 2026 with
+OpenCouncil I benchmarked Greek speech-to-text providers (driving a 34% WER reduction in
+their switch from Gladia to Scribe v2), shipped 20 merged platform PRs, published a
+fine-tuned Whisper LoRA model at 0.1795 WER beating `whisper-large-v3` and
+`gpt-4o-transcribe`, and held back a later candidate adapter (deletions 5.25% → 3.13%)
+when meeting-clustered confidence intervals showed inconclusive net WER gain. Aloud is my
+voice-to-action assistant: you say "find me a cardiologist next week" in Greek and it
+actually runs the search, on top of a Go aggregator I wrote for public-health appointments. The engine is deterministic and testable; the Go port is verified
 byte-for-byte against the TypeScript reference with a 32-scenario golden harness. And I
 dictate daily through my own stack, a Swift menu-bar app streaming to a Go server with
 tunable LLM cleanup. I know where voice UIs break, because I live with mine.
@@ -109,12 +112,15 @@ headache, I can probably take it off your plate.
 
 ---
 
-## LinkedIn snippet (GSoC announcement)
+## LinkedIn snippet (GSoC summary)
 
 Short version, for a post or the "About" section:
 
-> This summer I'm taking part in Google Summer of Code 2026 with OpenCouncil, an open-source
-> project that makes Greek municipal council meetings searchable and accountable. My work is
-> fine-tuning an open-source speech-to-text model on council speech so the volunteers who
-> review the transcripts have fewer errors to correct by hand. I'll share what I learn along
-> the way. If you work on Greek ASR or open civic tech, I'd love to compare notes.
+> In Google Summer of Code 2026 I contributed to OpenCouncil, an open-source project that
+> makes Greek municipal council meetings searchable and accountable. Across the project I
+> shipped 20 merged PRs on the Next.js/TypeScript/Prisma platform, built the Greek ASR
+> provider benchmark behind a 34% WER reduction (Gladia 0.2085 → Scribe v2 0.1377),
+> published a fine-tuned Whisper LoRA model on Hugging Face (0.1795 WER), and held back a
+> later candidate adapter (deletions 5.25% → 3.13%) when meeting-clustered confidence
+> intervals showed inconclusive net WER gain. If you work on Greek ASR or open civic tech,
+> I'd love to compare notes.
