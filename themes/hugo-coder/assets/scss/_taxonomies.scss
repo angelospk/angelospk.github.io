@@ -1,20 +1,40 @@
 .taxonomy {
-  li {
-    display: inline-block;
-    margin: 0.9rem;
+  ul {
+    margin: 3.2rem 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
   }
 
-  .taxonomy-element  {
-    display: block;
-    padding: 0.3rem 0.9rem;
-    background-color: $alt-bg-color;
-    border-radius: 0.6rem;
+  li {
+    display: inline-block;
+    margin: 0;
+  }
+
+  .taxonomy-element {
+    display: inline;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
 
     a {
-      color: $fg-color;
+      color: $text-secondary;
+      font-size: 1.6rem;
+      font-weight: 500;
+
+      &:hover,
+      &:focus {
+        color: $link-color;
+      }
     }
-    a:active {
-      color: $fg-color;
+
+    sup {
+      color: $text-muted;
+      font-size: 1.2rem;
+      margin-left: 4px;
+      font-variant-numeric: tabular-nums;
     }
   }
 }

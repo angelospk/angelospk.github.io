@@ -1,7 +1,7 @@
 @mixin notices_dark {
   .notice {
     .notice-title {
-      border-bottom: 1px solid $bg-color-dark;
+      border-bottom: 1px solid $border-color-dark;
     }
   }
 }

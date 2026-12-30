@@ -9,8 +9,6 @@ author = "Angelos Papamichail"
 
 *This is an English adaptation of a post I originally wrote in Greek for the Schema Labs Substack. The original is here: [Μαθαίνοντας μια μηχανή να ακούει ένα ελληνικό δημοτικό συμβούλιο](https://schemalabs.substack.com/p/asr-finetuning).*
 
----
-
 OpenCouncil transcribes Greek municipal council meetings with ASR (Automatic Speech Recognition), and then someone fixes the AI's mistakes by hand. The team spends several hours on each meeting to get those corrections right, so the final transcript matches the audio. That led us to a question: can we fine-tune an open ASR model on OpenCouncil's own data and cut down the time spent on manual corrections? I'm Angelos, and this is the problem I'm working on for my Google Summer of Code project.
 
 [Google Summer of Code](https://summerofcode.withgoogle.com/) lets students and early-career developers spend a summer working on an open-source project. Applicants choose up to three participating organizations and submit a project proposal explaining what they want to build and how they'll approach it. The org decides which candidates it wants to work with, and Google approves the final projects. My proposal was accepted, so I'm spending three months working remotely on OpenCouncil, with the project's maintainers as my mentors.

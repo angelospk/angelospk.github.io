@@ -6,27 +6,21 @@ tags = ["SvelteKit", "Svelte 5", "SQLite", "Drizzle ORM", "Tailwind CSS"]
 categories = ["Full Stack", "Education"]
 +++
 
-# PC Basics
-
-**Digital Literacy Training Platform for Beginners**
-
-## Overview
-
 PC Basics is an educational platform designed to teach elderly users and complete beginners essential digital skills. The application runs in the browser and provides interactive lessons with progress tracking, making it easy for users to learn at their own pace.
 
 It has since grown into a detailed digital-skills curriculum based on the Greek ministry's guide, with extra challenges focused on internet safety and fraud prevention — the parts that matter most for people who are easy targets for online scams. Originally built to support digital skills training workshops, the platform has bilingual support (English/Greek).
 
-## Key Features
+## Key features
 
 - **Ministry-aligned curriculum** - Structured, level-based digital skills guide
 - **Internet safety & anti-fraud challenges** - Practice spotting scams and staying safe online
-- **Interactive Lessons** - Drag & drop, click, hover, and typing exercises
-- **Multi-level Difficulty** - Beginner, Intermediate, and Advanced tracks
-- **Progress Tracking** - Per-user progress saved and resumable
-- **Bilingual Support** - Full English and Greek translations via inlang
-- **Admin Panel** - Content management, lesson enabling/disabling, statistics
+- **Interactive lessons** - Drag & drop, click, hover, and typing exercises
+- **Multi-level difficulty** - Beginner, Intermediate, and Advanced tracks
+- **Progress tracking** - Per-user progress saved and resumable
+- **Bilingual support** - Full English and Greek translations via inlang
+- **Admin panel** - Content management, lesson enabling/disabling, statistics
 
-## Technical Implementation
+## Technical implementation
 
 ### Architecture
 
@@ -39,7 +33,7 @@ It has since grown into a detailed digital-skills curriculum based on the Greek 
 | **i18n** | inlang/paraglide |
 | **Auth** | Simple username-based + Admin PIN |
 
-### Lesson System
+### Lesson system
 
 Lessons are structured with:
 - **Categories** - Mouse, Keyboard, Files, Security, E-banking
@@ -47,7 +41,7 @@ Lessons are structured with:
 - **Types** - Click, Drag, Hover, Type interactions
 - **Feedback** - Immediate visual feedback on actions
 
-### Progress Persistence
+### Progress persistence
 
 ```
 User → Session → Progress (per lesson/step)
@@ -58,16 +52,16 @@ Progress is saved to the database, allowing users to:
 - Track completed lessons
 - See overall advancement
 
-## Development Approach
+## Development approach
 
 - **TDD** - Tests written before implementation
-- **Unit Tests** - Vitest for component testing
-- **E2E Tests** - Playwright for user flow testing
-- **Hot Reload** - Bun for fast development cycles
+- **Unit tests** - Vitest for component testing
+- **E2E tests** - Playwright for user flow testing
+- **Hot reload** - Bun for fast development cycles
 
 ## Deployment
 
-### Local Development
+### Local development
 ```bash
 bun install
 bun run db:init
@@ -83,6 +77,6 @@ bun run dev
 
 - [Live Demo](https://pcbasics.vercel.app/)
 
-## Use Case
+## Use case
 
 This platform was developed to support digital skills training workshops I conduct with a local NGO. It provides a safe, interactive environment for elderly users to practice computer skills without fear of making mistakes on a real system.

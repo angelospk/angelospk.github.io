@@ -1,12 +1,16 @@
 @mixin taxonomy_dark {
   .taxonomy-element {
-    background-color: $alt-bg-color-dark;
-
     a {
-      color: $fg-color-dark;
+      color: $text-secondary-dark;
+
+      &:hover,
+      &:focus {
+        color: $link-color-dark;
+      }
     }
-    a:active {
-      color: $fg-color-dark;
+
+    sup {
+      color: $text-muted-dark;
     }
   }
 }

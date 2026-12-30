@@ -6,24 +6,18 @@ tags = ["SvelteKit", "Pocketbase", "WebAssembly", "GLPK"]
 categories = ["Full Stack", "Thesis"]
 +++
 
-# RationVet
-
-**Veterinary Medicine Platform with Diet Optimization**
-
-## Overview
-
 RationVet is a web application developed as my thesis project at Aristotle University of Thessaloniki. It serves the veterinary medicine field by providing tools for optimizing animal nutrition through linear programming.
 
-The platform combines a modern SvelteKit frontend with a WebAssembly-based mathematical solver, enabling complex diet calculations directly in the browser.
+The platform combines a SvelteKit frontend with a WebAssembly-based mathematical solver, enabling complex diet calculations directly in the browser.
 
-## Key Features
+## Key features
 
-- **Diet Optimization** - Linear programming for optimal animal nutrition
-- **WebAssembly Solver** - GLPK solver compiled to WASM for browser execution
-- **Responsive Design** - Works across devices for field use
-- **Data Management** - Pocketbase backend for storing formulations
+- **Diet optimization** - Linear programming for optimal animal nutrition
+- **WebAssembly solver** - GLPK solver compiled to WASM for browser execution
+- **Responsive design** - Works across devices for field use
+- **Data management** - Pocketbase backend for storing formulations
 
-## Technical Implementation
+## Technical implementation
 
 | Component | Technology |
 |-----------|------------|
@@ -32,7 +26,7 @@ The platform combines a modern SvelteKit frontend with a WebAssembly-based mathe
 | Solver | GLPK (WebAssembly) |
 | Optimization | Linear Programming |
 
-### The GLPK Solver
+### The GLPK solver
 
 The GNU Linear Programming Kit (GLPK) was compiled to WebAssembly, allowing complex linear optimization problems to run entirely in the browser without server-side computation.
 
@@ -45,6 +39,6 @@ This approach provides:
 
 - [Live Demo](https://rationvetauth.vercel.app/)
 
-## Academic Context
+## Academic context
 
 Developed as a thesis project (2023) for the Electrical and Computer Engineering department at AUTH. The project demonstrates the application of linear optimization techniques to real-world veterinary challenges.

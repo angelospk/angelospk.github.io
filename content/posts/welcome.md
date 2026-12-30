@@ -1,5 +1,5 @@
 +++
-title = "Welcome to My Blog"
+title = "Welcome to my blog"
 description = "First post on my new Hugo site"
 date = "2024-03-02"
 tags = ["welcome", "blog", "introduction"]

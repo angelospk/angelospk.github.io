@@ -7,52 +7,45 @@ categories = ["fullstack"]
 weight = 10
 +++
 
-# UniTrip.gr
-
-**Booking platform for organized youth trips**
-
-## Overview
-
 Full-stack booking platform for organized youth trips, covering public trip 
 discovery, multi-step bookings, payment flows, admin operations, referrals, 
 QR/UTM campaigns, and booking sharing after the initial reservation.
 
-### The Problem
+## The problem
 Travel agencies need a fast booking experience that can handle group travel, 
 delayed participant additions, campaign attribution, and operational follow-up.
 
-### The Solution
+## The solution
 Built a SvelteKit and PocketBase application with a public booking funnel, 
 realtime admin panel, Viva payments, Discord operations notifications, and 
 service-worker static asset caching.
 
+## Key features
 
-## Key Features
+### Public booking experience
 
-### Public Booking Experience
+- **Trip discovery** - Homepage, trip listing, and detail pages for available trips
+- **Multi-step booking flow** - Departure city, traveler count, participant details, and dynamic pricing
+- **Shareable bookings** - Additional travelers can join an existing booking after the initial reservation
+- **Booking page** - Persistent booking route with trip, traveler, and payment information
+- **PDF confirmation** - Booking confirmation generation for travelers
+- **Informational pages** - FAQ, contact, terms, privacy policy, passenger rights, and participation terms
 
-- **Trip Discovery** - Homepage, trip listing, and detail pages for available trips
-- **Multi-Step Booking Flow** - Departure city, traveler count, participant details, and dynamic pricing
-- **Shareable Bookings** - Additional travelers can join an existing booking after the initial reservation
-- **Booking Page** - Persistent booking route with trip, traveler, and payment information
-- **PDF Confirmation** - Booking confirmation generation for travelers
-- **Informational Pages** - FAQ, contact, terms, privacy policy, passenger rights, and participation terms
+### Payments and operations
 
-### Payments and Operations
+- **Viva Payments integration** - Online payment flow for bookings
+- **Payment verification** - Booking page checks payment state after user return to avoid sync issues
+- **Youth Pass support** - Special handling for Youth Pass payment amounts
+- **Discord notifications** - Contact forms, confirmed bookings, referral channels, city channels, and daily pending-payment summaries
 
-- **Viva Payments Integration** - Online payment flow for bookings
-- **Payment Verification** - Booking page checks payment state after user return to avoid sync issues
-- **Youth Pass Support** - Special handling for Youth Pass payment amounts
-- **Discord Notifications** - Contact forms, confirmed bookings, referral channels, city channels, and daily pending-payment summaries
+### Admin experience
 
-### Admin Experience
+- **Realtime admin panel** - Trips, bookings, travelers, payments, referrals, campaigns, and exports
+- **Trip dashboard** - Fully paid traveler count and departure-city breakdown per trip
+- **Campaign management** - QR campaign links under `/c/<slug>` with UTM attribution
+- **Local admin cache** - Fast navigation and responsive admin state using Svelte state and PocketBase subscriptions
 
-- **Realtime Admin Panel** - Trips, bookings, travelers, payments, referrals, campaigns, and exports
-- **Trip Dashboard** - Fully paid traveler count and departure-city breakdown per trip
-- **Campaign Management** - QR campaign links under `/c/<slug>` with UTM attribution
-- **Local Admin Cache** - Fast navigation and responsive admin state using Svelte state and PocketBase subscriptions
-
-## Technical Implementation
+## Technical implementation
 
 | Area | Stack |
 |------|-------|
@@ -65,7 +58,7 @@ service-worker static asset caching.
 | Testing | Vitest, Testing Library, jsdom |
 | Runtime | Cloudflare adapter, service worker static asset caching |
 
-## Performance and Reliability
+## Performance and reliability
 
 The application uses a service worker for safe static asset caching while deliberately avoiding runtime caching for booking and admin data. That keeps repeat visits fast without risking stale operational data in sensitive flows.
 

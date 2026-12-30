@@ -1,9 +1,8 @@
 <section class="container portfolio">
   <div class="intro">
     <div>
-      <p class="role">Full-Stack &amp; Applied AI Engineer · MEng ECE (AUTH) · GSoC 2026</p>
       <h1>I build and ship full-stack products, from Greek speech recognition to live transit maps.</h1>
-      <p class="lead">Python, Go, and TypeScript—end to end, from concurrent backends and statistical model evaluation to live apps people use every day. I built <a href="https://staseis.gr">Staseis</a> across 30 Greek cities, put <a href="https://unitrip.gr">UniTrip.gr</a>'s group bookings and card payments online, and contributed to OpenCouncil in Google Summer of Code 2026.</p>
+      <p class="lead">MEng engineer (AUTH) working in Python, Go, and TypeScript. I built <a href="https://staseis.gr">Staseis</a> across 30 Greek cities, put <a href="https://unitrip.gr">UniTrip.gr</a>'s group bookings and card payments online, and contributed to OpenCouncil in Google Summer of Code 2026.</p>
       <div class="links">
         <a href="{{ relref . "/cv" }}">View CV</a>
         {{ range sort .Site.Params.social "weight" }}
@@ -12,35 +11,10 @@
         <a href="mailto:angelos.papamichail@gmail.com">Email</a>
       </div>
     </div>
-    <div class="staseis-card">
-      <p class="card-kicker">Live product · Web, Android &amp; iOS</p>
-      <h2><a href="https://staseis.gr">Staseis (staseis.gr) <span aria-hidden="true">→</span></a></h2>
-      <p>Live public-transport map, keyless Go API (<code>staseis-rt</code>), and Flutter app covering 30 Greek cities. Polls undocumented operator feeds under a strict request budget and serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare.</p>
-      <p class="card-detail">Because Athens's transit endpoint timed out for five cloud providers, the Athens instance runs in Docker on a home machine behind a Cloudflare Tunnel. An offline-evaluated motion model cut median between-fix GPS error from <strong>225 m to 122 m</strong>.</p>
-      <div class="links">
-        <a href="https://staseis.gr">Open live map</a>
-        <a href="{{ relref . "/projects/staseis" }}">Architecture</a>
-        <a href="{{ relref . "/posts/staseis" }}">Launch post</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="work">
-    <h2><a href="{{ relref . "/projects/unitrip" }}">UniTrip.gr <span aria-hidden="true">→</span></a></h2>
-    <p>Production group-travel booking platform built from scratch (SvelteKit, TypeScript, PocketBase). Multi-step group bookings, Viva card payments and webhooks, shareable links so friends can join a paid reservation, QR/UTM campaign attribution through checkout, and a realtime admin panel.</p>
-  </div>
-
-  <div class="work">
-    <h2><a href="{{ relref . "/projects/greek-council-asr" }}">OpenCouncil · GSoC 2026 <span aria-hidden="true">→</span></a></h2>
-    <p>20 merged PRs on the Next.js/TypeScript/Prisma platform plus Greek speech recognition. Built the council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), published a Hugging Face Whisper LoRA beating <code>whisper-large-v3</code> and <code>gpt-4o-transcribe</code>, and held back a candidate adapter (deletions 5.25% → 3.13%) when meeting-clustered confidence intervals showed inconclusive WER gains.</p>
-  </div>
-
-  {{ with .Site.GetPage "/posts/voice-appointment-finder" }}
-    <div class="voice">
-      <div>
-        <p class="card-kicker">Applied AI case study · Private prototype</p>
+    {{ with .Site.GetPage "/posts/voice-appointment-finder" }}
+      <div class="voice">
         <h2>Find a doctor by voice</h2>
-        <div class="wave" aria-hidden="true">{{ range seq 24 }}<i style="animation-delay:{{ mod (mul . 37) 600 }}ms"></i>{{ end }}</div>
+        <div class="wave" aria-hidden="true">{{ range seq 24 }}<i></i>{{ end }}</div>
         <p lang="el" class="say">{{ range split "«Πονάει το γόνατό μου, θέλω ραντεβού στη Θεσσαλονίκη την άλλη εβδομάδα.»" " " }}<span>{{ . }} </span>{{ end }}</p>
         <p class="intent" aria-label="Extracted intent: specialty orthopaedist, place Thessaloniki, dates next week">
           <span>specialty: <b>orthopaedist</b></span>
@@ -48,92 +22,83 @@
           <span>dates: <b>next week</b></span>
           <span>intent in <b>~0.6 s</b></span>
         </p>
-      </div>
-      <div class="voice-body">
-        <p>Say what hurts and where you are in Greek; streaming STT feeds a typed LLM intent extractor, a deterministic TypeScript engine, and a concurrent Go aggregator over the public health catalogue.</p>
-        <p>A 64-utterance eval exposed specialty-routing bugs; fixing them raised correct fields from <strong>168 to 188 of 192</strong> (49/49 specialty match), and streaming doctor results cut first-card latency from <strong>3.4 s to 260 ms</strong>.</p>
+        <p>Private voice-to-action prototype over Greece's public health catalogue: streaming Greek STT, typed LLM intent, deterministic engine, and concurrent Go aggregator. Fixing routing bugs raised a 64-utterance eval from 168 to 188 of 192 checks (49/49 specialty match), and streaming doctor results cut first-card latency from 3.4 s to 260 ms.</p>
         <div class="links">
-          <a href="{{ .Params.demo }}"><span aria-hidden="true">▶ </span>Watch demo</a>
-          <a href="{{ .RelPermalink }}">Engineering write-up</a>
+          <a href="{{ .Params.demo }}">Watch demo</a>
+          <a href="{{ .RelPermalink }}">How it works</a>
           <a href="{{ relref . "/projects/find-doctors-server" }}">Go aggregator</a>
         </div>
       </div>
-    </div>
-  {{ end }}
+    {{ end }}
+  </div>
 
   <div class="work">
-    <h2>Applied AI &amp; Agentic Tooling</h2>
+    <h2><a href="{{ relref . "/projects/staseis" }}">Staseis <span aria-hidden="true">→</span></a></h2>
+    <p>Live public-transport map (<a href="https://staseis.gr">staseis.gr</a>), keyless Go API (<code>staseis-rt</code>), and Flutter app on Android and iPhone covering 30 Greek cities. Serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare; because Athens's transit endpoint timed out for five cloud providers, Athens runs in Docker on a home machine behind a Cloudflare Tunnel. An offline-evaluated motion model cut median between-fix GPS error from 225 m to 122 m. <a href="{{ relref . "/posts/staseis" }}">Launch post</a></p>
+  </div>
+
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/unitrip" }}">UniTrip.gr <span aria-hidden="true">→</span></a></h2>
+    <p>Production group-travel booking platform built from scratch with SvelteKit, TypeScript, and PocketBase. Multi-step group bookings, Viva card payments and webhooks, shareable links so friends can join an existing paid booking, QR/UTM campaign attribution through checkout, and a realtime admin panel.</p>
+  </div>
+
+  <div class="work">
+    <h2><a href="{{ relref . "/projects/greek-council-asr" }}">OpenCouncil · GSoC 2026 <span aria-hidden="true">→</span></a></h2>
+    <p>20 merged PRs on the Next.js/TypeScript/Prisma platform plus Greek speech recognition. Built the council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), published a Hugging Face Whisper LoRA beating <code>whisper-large-v3</code> and <code>gpt-4o-transcribe</code>, and held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows) when meeting-clustered confidence intervals showed inconclusive WER gains.</p>
+  </div>
+
+  <div class="work">
+    <h2>Applied AI &amp; agentic tooling</h2>
     <p>
-      <a href="{{ relref . "/projects/brain" }}"><strong>Brain</strong></a> — local-first Markdown + LanceDB RAG over my own notes with Telegram human-in-the-loop approvals (15 phases, 1,062 offline tests). ·
-      <a href="{{ relref . "/projects/codex-bridge" }}"><strong>Codex Bridge</strong></a> — fail-closed multi-agent job queue and sandbox (1,000+ jobs executed, 4,800 lines of tests). ·
-      <a href="{{ relref . "/projects/dictation-stack" }}"><strong>DictationBar, soniox-core &amp; Foni</strong></a> — daily-driver Greek/English voice dictation across macOS (Swift + Go WebSocket) and iOS (Flutter + Go gateway behind Tailscale Serve).
+      <a href="{{ relref . "/projects/brain" }}">Brain</a> — local-first Markdown + LanceDB RAG over my own notes with Telegram human-in-the-loop approvals (15 phases, 1,062 offline tests). ·
+      <a href="{{ relref . "/projects/codex-bridge" }}">Codex Bridge</a> — fail-closed multi-agent job queue and sandbox (1,000+ jobs executed, 4,800 lines of tests). ·
+      <a href="{{ relref . "/projects/dictation-stack" }}">DictationBar, soniox-core &amp; Foni</a> — daily-driver Greek/English voice dictation across macOS (Swift + Go WebSocket) and iOS (Flutter + Go gateway behind Tailscale Serve).
     </p>
   </div>
 
   <a href="{{ relref . "/projects" }}">All projects →</a>
 </section>
 <style>
-  .portfolio { padding-block: clamp(1rem, 5vw, 5.5rem); font-size: 1.7rem; line-height: 1.5; }
-  .portfolio .intro, .portfolio .work { display: grid; align-items: start; gap: 3.6rem; }
-  .portfolio .intro { grid-template-columns: 1.15fr 1fr; margin-bottom: 3.6rem; align-items: center; }
-  .portfolio .role { font-weight: 600; font-size: 1.5rem; opacity: .85; }
-  .portfolio h1 { margin: 1.2rem 0 1.8rem; font-size: clamp(3.2rem, 4.6vw, 4.8rem); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
-  .portfolio .lead { margin-bottom: 2.4rem; opacity: .9; }
-  .portfolio .lead a { color: inherit; text-decoration: underline; text-underline-offset: .3rem; }
-  .portfolio h2 { color: inherit; margin: 0; font-size: 2rem; }
+  .portfolio { padding-block: 16px; line-height: 1.6; }
+  .portfolio .intro, .portfolio .work { display: grid; align-items: center; gap: 40px; }
+  .portfolio .intro { grid-template-columns: 1.1fr 1fr; margin-bottom: 40px; }
+  .portfolio h1 { margin: 0 0 20px; font-size: clamp(3.6rem, 5.2vw, 5.2rem); font-weight: 600; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+  .portfolio .lead { margin: 0 0 24px; color: var(--fg-secondary, inherit); }
+  .portfolio h2 { color: inherit; margin: 0; font-size: 2rem; font-weight: 500; }
   .portfolio p { margin: 0; }
-  .portfolio .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
-  .portfolio .links a, .portfolio h2 a, .portfolio > a, .portfolio .work p a { color: inherit; text-decoration: underline; text-underline-offset: .35rem; }
-  .portfolio a:hover, .portfolio a:focus-visible { text-decoration-thickness: .25rem; }
-  .portfolio .card-kicker { font-size: 1.3rem; text-transform: uppercase; letter-spacing: .06em; opacity: .78; margin-bottom: .6rem; font-weight: 600; }
-  .portfolio .staseis-card { background: #103f3b; color: #f3fcf7; padding: 2.8rem; border-radius: 1.6rem; }
-  .portfolio .staseis-card h2 { font-size: 2.4rem; margin-bottom: 1.2rem; }
-  .portfolio .staseis-card h2 a { text-decoration: none; }
-  .portfolio .staseis-card h2 a:hover { text-decoration: underline; }
-  .portfolio .staseis-card p + p { margin-top: 1.2rem; }
-  .portfolio .staseis-card .card-detail { font-size: 1.55rem; color: #d6f5e3; }
-  .portfolio .staseis-card code { background: #0a2b28; color: #bcf5cf; padding: .15rem .5rem; border-radius: .4rem; font-size: 1.45rem; }
-  .portfolio .staseis-card .links { margin-top: 2rem; }
-  .portfolio .voice { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; background: #103f3b; color: #f3fcf7; padding: 2.8rem; border-radius: 1.6rem; margin: 1.2rem 0 2.4rem; }
-  .portfolio .voice p[lang] { font: 2.3rem/1.28 Georgia, serif; color: #bcf5cf; margin: 1.2rem 0; }
-  .portfolio .voice-body p + p { margin-top: 1.2rem; }
-  .portfolio .wave { display: flex; gap: .3rem; align-items: center; height: 3.2rem; margin-top: 1.2rem; }
-  .portfolio .wave i { width: .4rem; height: .8rem; border-radius: .2rem; background: #bcf5cf; }
-  .portfolio .intent { display: flex; flex-wrap: wrap; gap: .7rem; font: 1.3rem/1.6 ui-monospace, monospace; background: #0a2b28; border-radius: 1rem; padding: 1.1rem; }
-  .portfolio .intent span { border: 1px solid #2f6b63; border-radius: .6rem; padding: .2rem .75rem; }
+  .portfolio .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .portfolio .links a, .portfolio h2 a, section.portfolio > a, .portfolio .lead a, .portfolio .work p a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .portfolio a:hover, .portfolio a:focus-visible { text-decoration-thickness: 2px; }
+  .portfolio .voice { background: #103f3b; color: #f3fcf7; padding: 24px; border-radius: 16px; }
+  .portfolio .voice h2 { margin: 0; }
+  .portfolio .voice p[lang] { font-size: 2.4rem; line-height: 1.3; color: #bcf5cf; margin: 16px 0; }
+  .portfolio .wave { display: flex; gap: 4px; align-items: center; height: 36px; margin-top: 16px; }
+  .portfolio .wave i { width: 4px; height: 8px; border-radius: 4px; background: #bcf5cf; }
+  .portfolio .wave i:nth-child(3n) { height: 16px; }
+  .portfolio .wave i:nth-child(4n) { height: 24px; }
+  .portfolio .wave i:nth-child(5n) { height: 12px; }
+  .portfolio .wave i:nth-child(7n) { height: 20px; }
+  .portfolio .intent { display: flex; flex-direction: column; gap: 4px; font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 1.4rem; line-height: 1.6; background: #0a2b28; border-radius: 8px; padding: 12px; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+  .portfolio .intent span { padding: 0; }
   .portfolio .intent b { color: #bcf5cf; font-weight: 500; }
-  @media (prefers-reduced-motion: no-preference) {
-    .portfolio .wave i { animation: pf-wave 1.1s ease-in-out infinite; }
-    .portfolio .say span, .portfolio .intent span { opacity: 0; animation: pf-in .35s ease-out forwards; }
-    .portfolio .intent span { transform: translateY(.6rem); }
+  .portfolio .voice .links { margin-top: 20px; }
+  .portfolio .intro .links a:first-child { padding: 12px 16px; background: var(--fg); color: var(--bg); border-radius: 8px; text-decoration: none; font-weight: 500; }
+  .portfolio .intro .links a:first-child:hover { opacity: .85; }
+  .portfolio .voice a:focus-visible { outline-color: #bcf5cf; }
+  .portfolio .voice .links a:first-child { padding: 12px 16px; background: #bcf5cf; color: #103f3b; border-radius: 8px; text-decoration: none; font-weight: 500; }
+  .portfolio .voice .links a:first-child:hover { background: #95e9b2; }
+  .portfolio .work { grid-template-columns: 20rem 1fr; border-top: 1px solid var(--border); padding: 24px 0; align-items: baseline; font-variant-numeric: tabular-nums; }
+  @media (min-width: 761px) {
+    .portfolio { padding-block: 48px; }
   }
-  @keyframes pf-wave { 50% { height: 2.8rem; } }
-  .portfolio .say span:nth-child(1) { animation-delay: 0ms; }
-  .portfolio .say span:nth-child(2) { animation-delay: 160ms; }
-  .portfolio .say span:nth-child(3) { animation-delay: 320ms; }
-  .portfolio .say span:nth-child(4) { animation-delay: 480ms; }
-  .portfolio .say span:nth-child(5) { animation-delay: 640ms; }
-  .portfolio .say span:nth-child(6) { animation-delay: 800ms; }
-  .portfolio .say span:nth-child(7) { animation-delay: 960ms; }
-  .portfolio .say span:nth-child(8) { animation-delay: 1120ms; }
-  .portfolio .say span:nth-child(9) { animation-delay: 1280ms; }
-  .portfolio .say span:nth-child(10) { animation-delay: 1440ms; }
-  .portfolio .say span:nth-child(11) { animation-delay: 1600ms; }
-  .portfolio .intent span:nth-child(1) { animation-delay: 2000ms; }
-  .portfolio .intent span:nth-child(2) { animation-delay: 2350ms; }
-  .portfolio .intent span:nth-child(3) { animation-delay: 2700ms; }
-  .portfolio .intent span:nth-child(4) { animation-delay: 3050ms; }
-  @keyframes pf-in { to { opacity: 1; transform: none; } }
-  .portfolio .voice .links { margin-top: 1.8rem; }
-  .portfolio .links a:first-child { padding: .85rem 1.35rem; background: #bcf5cf; color: #103f3b; border-radius: .6rem; text-decoration: none; font-weight: 600; }
-  .portfolio .links a:first-child:hover { background: #95e9b2; }
-  .portfolio .work { grid-template-columns: 22rem 1fr; border-top: 1px solid #8886; padding: 2.2rem 0; align-items: baseline; }
-  @media (max-width: 960px) {
-    .float-container { position: absolute; z-index: 1; top: 5.5rem; bottom: auto; }
+  @media (min-width: 1024px) {
+    .portfolio { padding-block: 64px; }
   }
   @media (max-width: 760px) {
-    .portfolio .intro, .portfolio .work, .portfolio .voice { grid-template-columns: 1fr; gap: 1.2rem; }
-    .portfolio .intro { gap: 2.6rem; margin-bottom: 2.6rem; }
-    .portfolio .staseis-card, .portfolio .voice { padding: 2rem; }
+    .portfolio .intro, .portfolio .work { grid-template-columns: 1fr; gap: 16px; }
+    .portfolio .intro { gap: 32px; margin-bottom: 32px; }
+    .portfolio h1 { margin-bottom: 20px; }
+    .portfolio .voice { padding: 20px; }
+    .portfolio .voice p[lang] { font-size: 2rem; }
   }
 </style>

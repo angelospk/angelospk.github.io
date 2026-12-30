@@ -7,17 +7,11 @@ categories = ["fullstack"]
 weight = 8
 +++
 
-# WhyPride.gr
-
-**An interactive guide on why Pride matters**
-
-## Overview
-
 WhyPride.gr is a calm, well-documented interactive site that tries to bring the LGBTQ+
 community closer to people who don't know it from the inside — not people who hate, just
 people who've never been in a position to understand why Pride exists.
 
-### The Idea
+## The idea
 
 Instead of walls of text and arguments, the site uses small interactive challenges: you flip
 a card, answer a scenario, play with a switch. Some make a newcomer stop and think, others
@@ -30,7 +24,7 @@ the FRA EU LGBTIQ Survey III 2024 country sheet for Greece. The timeline, «Πό
 lets the visitor enter a birth year; a birth marker is placed, and each milestone shows how
 old the visitor was then.
 
-## Key Features
+## Key features
 
 - **Interactive challenges:** short, hands-on prompts instead of a lecture.
 - **«Στους 100» (OutOf100):** four questions, a visitor slider to guess, then an SVG grid of 100 reveals the Greece vs EU figures from the FRA EU LGBTIQ Survey III 2024 country sheet for Greece.

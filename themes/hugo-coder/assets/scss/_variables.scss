@@ -25,9 +25,12 @@ monospace;
 $bg-color: #fafafa !default;
 $fg-color: #212121 !default;
 $alt-bg-color: #e0e0e0 !default;
-$alt-fg-color: #000 !default;
+$alt-fg-color: #212121 !default;
 $darker-alt-bg-color: #ccc !default;
 $link-color: #1565c0 !default;
+$text-secondary: #525252 !default;
+$text-muted: #737373 !default;
+$border-color: #e4e4e4 !default;
 
 // Dark colors
 $bg-color-dark: #212121 !default;
@@ -36,6 +39,9 @@ $alt-bg-color-dark: #424242 !default;
 $alt-fg-color-dark: #dadada !default;
 $lighter-alt-bg-color-dark: #4f4f4f !default;
 $link-color-dark: #42a5f5 !default;
+$text-secondary-dark: #a8a8a8 !default;
+$text-muted-dark: #8c8c8c !default;
+$border-color-dark: #3a3a3a !default;
 
 // Notice colors
 $fg-color-notice-note-icon: #5e35b1 !default;

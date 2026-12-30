@@ -7,35 +7,28 @@ categories = ["automation"]
 weight = 10
 +++
 
-# Agronet Automation Suite
-
-**Vue.js Extension & AI Integration**
-
-## Overview
-
 A sophisticated browser extension and automation suite built to solve critical inefficiencies 
 in the agricultural cooperative's ERP data entry platform.
 
-### The Problem
+## The problem
 Employees were manually copying data between hundreds of land plots on a legacy web ERP. 
 The process was error-prone, repetitive, and led to missed deadlines.
 
-### The Solution
+## The solution
 I reverse-engineered the ERP's frontend and built a Vue.js overlay that injected 
 automation controls directly into the UI.
 
+## Key features
 
-## Key Features
-
-- **Batch Data Injection**
+- **Batch data injection**
   Enabled copying data from one plot to multiple others instantly, eliminating hours of repetitive clicks.
-- **Background Validator**
+- **Background validator**
   Automated manual checks in the background, showing a non-intrusive floating status window with required fixes.
-- **AI Error Analysis**
+- **AI error analysis**
   Integrated an LLM to parse error messages and automatically generate simple, copy-paste instructions for producers.
-- **Year-over-Year Data Porting**
+- **Year-over-year data porting**
   Automated the migration of declaration data from previous years, saving ~5 minutes per application.
 
 ## Links
 
-- **Private Tool** (Internal Use Only)
+- **Private tool** (Internal Use Only)

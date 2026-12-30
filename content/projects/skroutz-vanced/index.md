@@ -6,25 +6,19 @@ tags = ["JavaScript", "Chrome Extensions", "Web Scraping"]
 categories = ["Tools", "Personal"]
 +++
 
-# Skroutz Vanced
-
-**Chrome Extension Enhancing the Skroutz Shopping Experience**
-
-## Overview
-
 Skroutz Vanced is a Chrome extension that enhances the shopping experience on Skroutz, Greece's most popular price comparison website. It provides users with price history data and insights that aren't available in the standard interface.
 
-## Key Features
+## Key features
 
-- **Dynamic Historical Price Wheel** - Visual representation of price trends over time
-- **Lowest Historical Price** - Shows the all-time lowest recorded price for each product
-- **Price Trend Indicators** - Quick visual cues about price direction
+- **Dynamic historical price wheel** - Visual representation of price trends over time
+- **Lowest historical price** - Shows the all-time lowest recorded price for each product
+- **Price trend indicators** - Quick visual cues about price direction
 
-## Why I Built This
+## Why I built this
 
 As a regular Skroutz user, I wanted to make more informed purchasing decisions. The standard interface shows current prices, but doesn't reveal whether a product is at a historical low or if it's overpriced. This extension fills that gap.
 
-## Technical Implementation
+## Technical implementation
 
 | Aspect | Details |
 |--------|---------|
@@ -44,7 +38,7 @@ Available on the Chrome Web Store:
 - [GitHub](https://github.com/angelospk/skroutz-vanced)
 - [Chrome Web Store](https://chromewebstore.google.com/detail/skroutz-vanced/aamggoaflfffjgpcbccmopohkgppgkdm)
 
-## Use Case
+## Use case
 
 The extension helps shoppers:
 - Wait for better prices when products are above average
