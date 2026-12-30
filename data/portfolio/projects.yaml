@@ -103,36 +103,37 @@
   category: ai
   weight: 10
   period:
-    start: 2026-05
-    end: 2026-08
+    start: 2026-02
+    end: 2026-10
   description: >-
-    Fewer hand corrections for the volunteers who review Greek council transcripts: a
-    Whisper LoRA model trained and published for OpenCouncil during Google Summer of
-    Code 2026. Built the evaluation that decides whether a new model earns its place in
-    production. Deliverable submitted in August 2026.
+    Google Summer of Code 2026 contribution to OpenCouncil aimed at reducing manual
+    corrections on Greek municipal council transcripts. Built the provider benchmark
+    (-34% WER), curated about 5,000 speech pairs, published a Whisper LoRA beating
+    whisper-large-v3 and gpt-4o-transcribe, and shipped 20 merged platform PRs.
   context:
     problem: Council transcripts need human correction. Model changes must preserve
       speech and be evaluated consistently before they can justify a change to the
       transcription workflow.
-    solution: Curated correction pairs, trained Whisper LoRA adapters, built a review
-      interface and compared systems on fixed audio through a controlled decoder.
-      The August 23 held-out evaluation covered 391 windows from 117 meetings. The
-      newer adapter reduced deletion rate from 0.0525 to 0.0313, but its WER difference
-      of -0.0040 had a 95% confidence interval crossing zero, so it was not promoted.
+    solution: Benchmarked ASR providers (Gladia 0.2085 → Scribe v2 0.1377 WER, -34%),
+      curated correction pairs (10,000+ reviewed, about 5,000 kept across 544 speakers and
+      10 cities), trained Whisper LoRA adapters, and built reproducible evaluation
+      over fixed audio. On the August 23 held-out set (391 windows, 117 meetings), a
+      candidate adapter cut deletions from 5.25% to 3.13% but was held back because
+      its overall WER delta (-0.0040) had a 95% confidence interval crossing zero.
   highlights:
   - text: >-
-      Cut the deletion rate on held-out council audio from 5.25% to 3.13% (391 windows,
-      117 meetings) with a new adapter, and reported the overall WER change as
-      inconclusive rather than overselling it.
+      Built the council-speech benchmark behind OpenCouncil's transcription provider
+      switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors).
   - text: >-
-      Published a Whisper LoRA model and built reproducible evaluation with fixed audio,
-      model hashes and meeting-clustered confidence intervals.
+      Published a Hugging Face Whisper LoRA (0.1795 WER) beating whisper-large-v3
+      (0.1988) and gpt-4o-transcribe (0.1937), with reproducible meeting-clustered CI
+      evaluation.
   - text: >-
-      Kept the incumbent adapter when the replacement failed its predeclared promotion
-      rule; documented the tradeoff between deletions, insertions and substitutions.
+      Held back a later candidate adapter (deletions 5.25% → 3.13% on 391 held-out
+      windows) when its overall WER change proved statistically inconclusive.
   - text: >-
       Built dataset review tooling and a GPU serving path with word timestamps and
-      model-version metadata.
+      model-version metadata, plus 20 merged PRs on the Next.js platform.
   links:
   - url: https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora
     label: Model
@@ -186,7 +187,7 @@
     - text: "Claims get checked"
       detail: "Factual claims pulled from entries are verified against live web sources and recorded with a verdict, instead of being trusted because they were said out loud."
     - text: "Built to be maintained"
-      detail: "111 test modules, an entity and person graph, and 15 shipped phases planned as a decision register rather than a backlog."
+      detail: "1,062 offline tests across 111 test modules, local multilingual embeddinggemma embeddings, an entity/person graph, and 15 shipped phases."
   technologies:
     - "Python"
     - "LanceDB"
@@ -506,8 +507,8 @@
   featured: true
 
 - id: "aloud"
-  title: "Aloud"
-  subtitle: "Voice Assistant That Turns Speech into Actions"
+  title: "Voice Appointment Finder (Aloud)"
+  subtitle: "Greek Voice-to-Action Healthcare Search Prototype"
   type: "personal"
   category: "ai"
   weight: 10
@@ -515,10 +516,11 @@
     start: "2026"
     end: null
   description: >-
-    Lets someone book a Greek public-health appointment by speaking: streaming speech-to-text feeds a deterministic, fully tested engine that fills the real search form.
-    It runs on top of the FindDoctors aggregator; two more demos cover legal intake and
-    restaurant ordering. The orchestration behind the LLM front end is scripted code
-    that can be tested, rather than another prompt.
+    Private voice-to-action prototype over Greece's public-health appointment system:
+    streaming Greek STT feeds a typed LLM intent extractor, a deterministic engine,
+    and a concurrent Go aggregator. Fixing specialty-routing bugs raised correct
+    fields from 168 to 188 of 192 on a 64-utterance eval, and streaming doctor results
+    cut first-card latency from 3.4 s to 260 ms.
   context:
     problem: |
       Voice interfaces usually stop at dictation. Turning "βρες μου καρδιολόγο κοντά

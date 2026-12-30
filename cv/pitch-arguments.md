@@ -6,26 +6,23 @@ template. Keep it short; the CV does the rest.
 
 A few facts I lean on across all of them:
 - MEng in Electrical & Computer Engineering (AUTH).
-- Google Summer of Code 2026 contributor and active maintainer on OpenCouncil (open source).
-- Built SkipQ, a working QR-ordering demo product (moving to a Go backend).
-- I ship full products end to end, not just features: UniTrip.gr (booking + payments),
-  FindDoctors aggregator (Go), a self-hosted ordering system that runs on a Raspberry Pi,
-  Aloud (a voice assistant that books doctor appointments by voice), and a macOS
-  dictation tool I use every day (Swift menu bar + Go server + LLM cleanup).
-- Competitive chess background. It's where I learned to sit with a hard problem instead of
-  guessing, and to think a few moves ahead.
+- Google Summer of Code 2026 contributor on OpenCouncil (20 merged platform PRs, Greek ASR benchmark cutting WER 34%, published Hugging Face Whisper LoRA).
+- Built Staseis (`staseis.gr`), a live multi-city transit map, keyless Go API, and Flutter app covering 30 Greek cities (web, Android, iOS).
+- I ship full products end to end, not just features: UniTrip.gr (production group bookings + Viva payments), FindDoctors aggregator (Go), a voice appointment finder evaluated on 64 Greek utterances, Brain (local-first RAG, 1,062 tests), Codex Bridge (fail-closed agent queue, 1,000+ jobs), and daily-driver voice dictation across macOS and iOS.
+- Competitive chess background. It's where I learned to sit with a hard problem instead of guessing, and to think a few moves ahead.
 
 ---
 
 ## General tech / startup
 
-I build things that ship. Over the last year I shipped a booking platform with live
-payments for a travel agency, a Go service that makes public health appointments easier to
-find, and a couple of products of my own that are now real startups. I like small teams
-where I can own a problem from the database to the deploy, and I'm comfortable being the
-person who figures out the messy part nobody wants to touch. I got into Google Summer of
-Code this year working on open-source speech-to-text, so I'm used to working in public,
-taking review, and keeping a codebase healthy over time.
+I build things that ship. Over the last year I shipped Staseis (a live transit map, Go API,
+and Flutter app covering 30 Greek cities on web, Android, and iOS), a booking platform with
+live Viva payments for UniTrip.gr, and a Go service that aggregates public health
+appointments. I like small teams where I can own a problem from the database to the deploy,
+and I'm comfortable being the person who figures out the messy part nobody wants to touch.
+In Google Summer of Code 2026 I worked on open-source Greek speech-to-text and shipped 20
+merged PRs on OpenCouncil, so I'm used to working in public, taking review, and keeping a
+codebase healthy over time.
 
 ---
 
@@ -42,13 +39,13 @@ where the error shows up. If something is done by hand twice, I'll usually autom
 
 ## AI / Machine Learning
 
-I'm currently fine-tuning an open-source Greek speech-to-text model (Whisper, with LLM
-post-correction) for Google Summer of Code, with a concrete goal: fewer errors for the
-people who review municipal council transcripts by hand. I've also built a RAG system over
-Greek legal PDFs with source citations, a voice assistant that books public-health
-appointments by voice (deterministic engine in TypeScript, ported to Go with golden-parity
-tests), and Project Secretary, which uses local embeddings to link related issues and PRs
-across GitHub repos. I care about whether the model actually reduces someone's workload,
+In Google Summer of Code 2026 I benchmarked Greek speech-to-text providers for OpenCouncil
+(driving a 34% WER reduction in provider selection), trained and published a Whisper LoRA
+model beating `whisper-large-v3` and `gpt-4o-transcribe`, and built meeting-clustered
+statistical promotion gates. I've also built Brain (a local-first Markdown + LanceDB RAG
+system with 1,062 offline tests), Codex Bridge (a fail-closed multi-agent job queue with
+1,000+ jobs executed), and a Greek voice appointment finder evaluated on 64 utterances
+(168 → 188 of 192 checks). I care about whether a model actually reduces someone's workload,
 not just the benchmark number. I'm comfortable with the full loop: data, training,
 evaluation, and the boring glue around it.
 

@@ -1,58 +1,45 @@
 +++
 title = "Projects"
-description = "Angelos Papamichail's Projects"
-date = "2024-03-02"
+description = "Angelos Papamichail's Projects — Full-stack systems, speech AI, and agentic tooling"
+date = "2026-12-30"
 aliases = ["projects", "work", "portfolio"]
 author = "Angelos Papamichail"
 +++
 
-# My Projects
+# Projects
 
-A collection of personal and professional projects spanning full-stack development, AI/ML, automation, and tools.
+Selected full-stack products, speech-recognition research, and daily-driver AI/agentic systems.
 
 ---
 
-## Featured Projects
+## Flagship Projects
 
 ### [Staseis (staseis.gr)](/projects/staseis/) (2026)
-**Live Public-Transport Map, API and App for Greek Cities**
+**Live Public-Transport Map, Go API & Mobile App across 30 Greek Cities**
 
-Buses, trolleys, metro, tram and suburban rail live on one map, with arrivals at every stop, a trip planner and alerts. Live in Athens and Thessaloniki. One Go backend, one instance per city, turns each operator's telematics into a keyless JSON API and GTFS-Realtime feeds; a Svelte web map and a Flutter app read from it.
+Live buses, trolleys, metro, tram, and suburban rail on one map, with arrivals at every stop, a trip planner, and alerts. One Go binary (`staseis-rt`) runs one isolated instance per city, polls undocumented operator feeds under a strict request budget, matches vehicles to GTFS trips via Hungarian assignment, and serves MobilityData-validated GTFS-Realtime feeds (0 errors) through Cloudflare. Offline motion-model evaluation cut median between-fix GPS error from 225 m to 122 m. Available on web, [Android](https://play.google.com/store/apps/details?id=gr.staseis.app), and [iPhone](https://apps.apple.com/gr/app/staseis-live-transit/id6834789305).
 
-*Technologies: Go, GTFS-Realtime, Svelte 5, MapLibre, Flutter, Cloudflare*
+*Technologies: Go, GTFS-Realtime, OpenAPI 3.1, Svelte 5, MapLibre, Flutter, Docker, Cloudflare*
 
-[Live Map →](https://staseis.gr) | [API Docs →](https://angelospk.github.io/staseis-rt/) | [GitHub →](https://github.com/angelospk/staseis-rt)
-
----
-
-### [OpenCouncil](/projects/opencouncil/) (2026)
-**Active Maintainer & Google Summer of Code 2026 Contributor**
-
-Active maintainer on the open-source OpenCouncil platform, and a GSoC 2026 contributor
-fine-tuning a Greek speech-to-text model (Whisper, with LLM post-correction) so reviewers
-have fewer transcript errors to fix by hand.
-
-*Technologies: Python, Whisper / ASR, PyTorch, Next.js, React, TypeScript*
-
-[GSoC Repo →](https://github.com/eellak/gsoc2026-opencouncil-stt) | [Platform Repo →](https://github.com/schemalabz/opencouncil)
+[Live Map →](https://staseis.gr) | [API Docs →](https://angelospk.github.io/staseis-rt/) | [Backend →](https://github.com/angelospk/staseis-rt) | [Map →](https://github.com/angelospk/staseis-map)
 
 ---
 
-### [FindDoctors Aggregator Server](/projects/find-doctors-server/) (2026)
-**Unified Public Health Appointment Search**
+### [OpenCouncil — Google Summer of Code 2026](/projects/greek-council-asr/) (2026)
+**Greek Council Speech Recognition & Platform Engineering**
 
-Go backend that aggregates appointment availability from the Greek public health appointment system, searching hospitals and primary care centers in parallel to surface the soonest useful options.
+Google Summer of Code 2026 contributor (coding period May–Aug 2026) and open-source contributor on OpenCouncil (20 merged PRs across the Next.js/TypeScript/Prisma platform, Feb–Oct 2026). Built the Greek council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), curated ~5,000 speech pairs (10,000+ reviewed, 544 speakers, 10 cities), published a Hugging Face Whisper LoRA beating `whisper-large-v3` and `gpt-4o-transcribe`, and held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows) when meeting-clustered confidence intervals showed inconclusive WER gains.
 
-*Technologies: Go, REST API, Concurrent Workers, TypeScript Types, TDD*
+*Technologies: Python, PyTorch, Whisper, LoRA / PEFT, CTranslate2, Next.js, TypeScript, Prisma / PostgreSQL*
 
-[GitHub →](https://github.com/angelospk/find_doctors_server)
+[Hugging Face Model →](https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora) | [GSoC Repo →](https://github.com/eellak/gsoc2026-opencouncil-stt) | [Platform Repo →](https://github.com/schemalabz/opencouncil)
 
 ---
 
 ### [UniTrip.gr](/projects/unitrip/) (2026)
-**Youth Travel Booking Platform**
+**Production Youth Travel Booking & Payments Platform**
 
-SvelteKit booking platform for organized youth trips, with public trip discovery, multi-step booking, Viva payments, shareable group bookings, realtime admin operations, referrals, and QR/UTM campaigns.
+SvelteKit and PocketBase booking platform built from scratch for organized youth trips: public trip discovery, multi-step group bookings, Viva card payments and webhooks, shareable links so extra travelers can join a paid booking, QR/UTM campaign attribution through checkout, and a realtime admin panel.
 
 *Technologies: SvelteKit, Svelte 5, TypeScript, PocketBase, Viva Payments, Cloudflare*
 
@@ -60,116 +47,68 @@ SvelteKit booking platform for organized youth trips, with public trip discovery
 
 ---
 
-### [SkipQ](/projects/skipq/) (Demo)
-**QR Ordering & Hospitality Operations Platform**
+### [Voice Appointment Finder](/posts/voice-appointment-finder/) & [FindDoctors Aggregator](/projects/find-doctors-server/) (2026)
+**Greek Voice-to-Action Healthcare Search (Private Prototype + Public Go Backend)**
 
-QR ordering system for restaurants, beach bars, clubs, canteens, festivals, and fast-service food businesses. Designed for self-ordering, live order tracking, local deployment, menu analytics, and future AI voice ordering.
+Private voice-to-action prototype over Greece's public-health appointment system: streaming Greek STT feeds a typed LLM intent extractor, a deterministic TypeScript engine, and a concurrent Go aggregator (`find_doctors_server`) with bounded worker pools and Prometheus metrics. A 64-utterance eval exposed specialty-routing bugs; fixing them raised correct fields from 168 to 188 of 192 (49/49 specialty match), and streaming doctor results cut first-card latency from 3.4 s to 260 ms.
 
-*Technologies: Go, Svelte, QR Ordering, Local-first, Analytics*
+*Technologies: Go, TypeScript, Streaming STT, LLM Evaluation, REST API, Concurrent Workers, TDD*
 
----
-
-### [Diesi Analytics](/projects/diesi-analytics/) (2026)
-**Radio Station Analytics Platform**
-
-Analytics platform analyzing 3 years of radio play data (~337K records) with ML predictions for next song and real-time dashboards.
-
-*Technologies: Python, FastAPI, Vue.js, Redis, Docker*
-
-[Live Demo →](https://diesi.haroldpoi.click)
+[Engineering Write-up →](/posts/voice-appointment-finder/) | [Go Aggregator Repo →](https://github.com/angelospk/find_doctors_server)
 
 ---
 
-### [PC Basics](/projects/pcbasics/) (2025)
-**Digital Literacy Training Platform**
+### [Brain](/projects/brain/) (2026)
+**Local-First Second Brain & Chronology-Aware RAG**
 
-Educational platform teaching digital skills to elderly and less tech-confident users, expanded with a ministry-aligned curriculum and extra internet-safety and anti-fraud challenges.
+Personal knowledge and action system where voice brain-dumps and dropped files become plain Obsidian-readable Markdown notes indexed locally in LanceDB with 300M multilingual `embeddinggemma` embeddings. Pairs a cloud fallback LLM router (`Gemini Flash → Codex Bridge → Claude CLI`) with chronology-aware retrieval, an entity/person graph, live-web claim verification, and Telegram human-in-the-loop task approvals. Shipped through 15 phases with 1,062 offline tests across 111 test modules.
 
-*Technologies: SvelteKit, Svelte 5, SQLite/Turso, Drizzle ORM*
-
-[Live Demo →](https://pcbasics.vercel.app/)
+*Technologies: Python, LanceDB, Ollama (embeddinggemma), RAG, LLM Routing, Telegram Bot API, pytest*
 
 ---
 
-### [SubtitleKit](/projects/subtitlekit/) (2025)
-**AI-Enhanced Subtitle Processing Toolkit**
+## Agentic, Voice & Data Systems
 
-Python library and desktop app for subtitle processing, synchronization, and AI-powered corrections. Available on PyPI.
+### [Codex Bridge](/projects/codex-bridge/) (2026)
+Fail-closed SQLite job queue, worker, and policy layer letting one coding agent delegate to another inside strict boundaries: explicit read-only sandboxing, allowlisted flags, live quota gating, bounded concurrency (3 reads / 1 write), and post-job git-baseline scope verification. Over 1,000 jobs executed; 4,800 lines of tests across 8 modules.
 
-*Technologies: Python, AI/LLM*
+### [DictationBar + soniox-core (+ Foni)](/projects/dictation-stack/) (2026)
+Daily-driver Greek/English voice dictation across macOS (Swift menu-bar app + concurrent Go WebSocket server with file-based tunable LLM cleanup) and iOS (`Foni`: Flutter client + loopback-only Go `vox-gateway` behind Tailscale Serve with a strict privacy boundary and GitHub Actions CI).
 
-[GitHub →](https://github.com/angelospk/SubtitleKit) | [PyPI →](https://pypi.org/project/subtitlekit/)
+[soniox-core →](https://github.com/angelospk/soniox-core) | [DictationBar →](https://github.com/angelospk/dictation-bar)
 
----
+### [Atlas Prosvasis](https://atlas.haroldpoi.dev) (2026)
+Weekly full scan of Greece's public online medical appointment catalogue turned into an interactive SvelteKit + Leaflet prefecture coverage and wait-time map. One shared index cut phone hydration from 3.7 s to 0.9 s.
 
-### [Emotion Recognition](/projects/emotion-recognition/) (2021)
-**Real-time Emotion Detection for Video Conferencing**
+[Live Site →](https://atlas.haroldpoi.dev) | [GitHub →](https://github.com/angelospk/atlas-prosvasis)
 
-Machine learning model for emotion recognition from streaming video using SVM/LinearSVC and Local Binary Patterns (LBP). Integrated with IRC protocol for teleconferencing platforms.
+### [Roomly](/projects/roomly/) (2026)
+Shared-household hub (React, TanStack Start, Supabase/PostgreSQL) with Postgres-enforced cent-balanced expense splits, two-party settlement confirmation, rotating chores, and full Greek/English i18n.
 
-*Technologies: Python, OpenCV, scikit-learn, SVM*
+### [EventLens](/projects/eventlens/) (2026)
+Festival photo-wall prototype for Ardas Youth Festival: in-browser image conversion, resilient uploads over unreliable venue Wi-Fi, and a manager-approved slideshow.
 
-[GitHub →](https://github.com/beyondTheMyth/Emotion-Recognition-Addon)
-
----
-
-## AI & Machine Learning
+### [Job-Search Automation Pipeline](/projects/job-hunt-pipeline/) (2026)
+Stdlib-only Python pipeline aggregating job listings with deduplication, status tracking, Kanban digest, and tailored Typst CV generation on a daily `launchd` schedule.
 
 ### [Project Secretary](/projects/project-secretary/) (2026)
-Smart secretary for a GitHub backlog: syncs issues, PRs, and comments into a SurrealDB graph store, links related work across repos with local embeddings, suggests labels, and writes grounded issue comments.
+GitHub backlog assistant syncing issues, PRs, and comments into SurrealDB with local embeddings for cross-repo linking and grounded comments.
 
 [GitHub →](https://github.com/angelospk/project_secretary)
 
-### [Gemini RAG Demo](https://github.com/angelospk/gemini-rag-demo) (2026)
-RAG system for Greek FEK documents using LangChain, FAISS, and Gemini for embeddings/generation.
-
-### [AiMovie](/projects/aimovie/) (2025)
-AI-powered movie recommendations using Gemini/OpenRouter with viewing history tracking.
-
-### [Diesi-stat](/projects/diesi-stat/) (2024)
-Music statistics visualizer with KNN classification for radio station data.
-
 ---
 
-## Full-Stack & Web Apps
+## Earlier & Supporting Work
 
-### [RationVet](/projects/rationvet/) (2023)
-Veterinary platform with WebAssembly linear solver for animal diet optimization. *Thesis project.*
-
-[Live Demo →](https://rationvetauth.vercel.app/)
-
-### [SpotifyPay](/projects/spotifypay/) (2024)
-Automated cost splitting for Spotify Family subscriptions with email notifications.
-
-### [AthosCy](/projects/athoscy/) (2023)
-Church products showcase using Google Sheets as database.
-
-[Live Demo →](https://athoscy.vercel.app/)
-
-### [WhyPride.gr](/projects/whypride/) (2026)
-Calm, interactive site explaining why Pride matters, using small challenges and an "how much of an ally are you" quiz instead of walls of text. Now with «Στους 100», a slider-and-grid interactive showing Greece vs EU figures from the FRA EU LGBTIQ Survey III 2024, and a timeline that shows each milestone at the visitor's age.
-
-[Live Site →](https://whypride.gr)
-
----
-
-### [Order Local](/projects/order-local/) (2025)
-Self-hosted QR ordering system for a Raspberry Pi. Single Go binary, no dependencies.
-
----
-
-## Tools & Extensions
-
-### [Skroutz Vanced](/projects/skroutz-vanced/) (2023)
-Chrome extension showing historical price data on Greece's popular price comparison site.
-
-[Chrome Store →](https://chromewebstore.google.com/detail/skroutz-vanced/aamggoaflfffjgpcbccmopohkgppgkdm)
-
-### [Trading Toolkit](/projects/trading-toolkit/) (2026)
-Go-based HTTP API server for programmatic stock trading with market, limit, and stop orders.
+- **[Diesi Analytics](/projects/diesi-analytics/) (2026):** Radio play analytics (~337K records) with ML next-song prediction and FastAPI/Vue dashboards. [Live Demo →](https://diesi.haroldpoi.click)
+- **[PC Basics](/projects/pcbasics/) (2025):** Digital literacy training platform for older adults (SvelteKit, Turso, Drizzle ORM). [Live Demo →](https://pcbasics.vercel.app/)
+- **[SubtitleKit](/projects/subtitlekit/) (2025):** Python library and desktop app for subtitle processing, sync, and LLM correction. [GitHub →](https://github.com/angelospk/SubtitleKit) · [PyPI →](https://pypi.org/project/subtitlekit/)
+- **[WhyPride.gr](/projects/whypride/) (2026):** Interactive educational site explaining why Pride matters through small challenges and quizzes. [Live Site →](https://whypride.gr)
+- **[RationVet](/projects/rationvet/) (2023):** MEng thesis — veterinary diet optimization platform with a WebAssembly linear solver. [Live Demo →](https://rationvetauth.vercel.app/)
+- **[Skroutz Vanced](/projects/skroutz-vanced/) (2023):** Chrome extension showing historical price data on Skroutz. [Chrome Store →](https://chromewebstore.google.com/detail/skroutz-vanced/aamggoaflfffjgpcbccmopohkgppgkdm)
 
 ---
 
 ## Want to Collaborate?
 
-If you're interested in collaborating on a project or have questions about my work, feel free to [contact me](/contact/).
+If you're hiring for a full-stack or Applied AI team, or want to discuss any of these systems, feel free to [contact me](/contact/).

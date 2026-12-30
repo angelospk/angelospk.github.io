@@ -32,9 +32,14 @@ jobs:
 
       - name: Compile CV to PDF
         run: |
-          ruby cv/generate_tailored_cv.rb \
-            --target "${{ github.event.inputs.target || 'General full-stack developer CV' }}" \
+          LANG=en_US.UTF-8 ruby cv/generate_tailored_cv.rb \
+            --target "${{ github.event.inputs.target || 'Full-stack and Applied AI engineer' }}" \
             --tips "${{ github.event.inputs.tips || '' }}" \
+            --pin-experience gsoc-opencouncil,unitrip-fullstack,enosi-2025,tui-magic-life \
+            --pin-projects athens-transit,aloud,brain,codex-bridge \
+            --grouped-skills \
+            --no-certs \
+            --no-focus \
             --output-dir cv \
             --basename angelos-papamichail-cv
 

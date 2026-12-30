@@ -13,9 +13,9 @@ enableEmoji = true
 
 [params]
   author = "Angelos Papamichail"
-  info = "Electrical and Computer Engineer"
-  description = "Angelos Papamichail, full-stack engineer working on applied AI, Greek speech recognition and public transport."
-  keywords = "blog,developer,personal"
+  info = "Full-Stack & Applied AI Engineer"
+  description = "Angelos Papamichail — Full-stack and Applied AI engineer (MEng ECE, GSoC 2026) building live transit systems, speech recognition, and agentic tooling in Python, Go, and TypeScript."
+  keywords = "full-stack engineer,applied AI,Python,Go,TypeScript,speech recognition,GSoC,portfolio"
   avatarURL = "https://avatars.githubusercontent.com/u/55174356?v=4"
   
   favicon_32 = "images/favicon-32x32.png"

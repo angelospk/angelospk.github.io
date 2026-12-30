@@ -1,17 +1,20 @@
 +++
 title = "About me"
-description = "Software engineering, applied AI and practical automation"
+description = "Full-stack & Applied AI Engineer — Python, Go, TypeScript, live transit systems, speech recognition and agentic tooling"
 aliases = ["about-me", "about-angelos"]
 +++
 
-I'm Angelos Papamichail, an Electrical and Computer Engineer who builds software for the people running a service or doing a job.
+I'm Angelos Papamichail, an Electrical and Computer Engineer (MEng, Aristotle University of Thessaloniki). I build software end to end: concurrent backends, web and mobile interfaces, deployment, and the unglamorous operational parts—payments, admin tools, and evaluations that tell you whether a model actually helps.
 
-At an agricultural cooperative, I worked on repetitive ERP data entry and wrote a browser extension to automate it. For [UniTrip](/projects/unitrip/), I built booking and payment workflows and the back office behind them. At [Ardas Youth Festival](/projects/eventlens/), the problem was getting approved photos onto the venue screen despite unreliable Wi-Fi.
+Recent work I'm proud of:
 
-Through Google Summer of Code 2026, I built [Greek speech-recognition training and evaluation tools](/projects/greek-council-asr/) for OpenCouncil. The work included checking whether an apparent improvement survives a fair comparison, and recording why a model should stay out of production when it fails that test.
+- **[Staseis](https://staseis.gr):** A live public-transport map, keyless Go API (`staseis-rt`), and Flutter app ([Android](https://play.google.com/store/apps/details?id=gr.staseis.app) & [iPhone](https://apps.apple.com/gr/app/staseis-live-transit/id6834789305)) covering 30 Greek cities. Because Athens's transit endpoint timed out for five cloud providers, the Athens instance runs in Docker on a home machine behind a Cloudflare Tunnel, serving MobilityData-validated GTFS-Realtime feeds (0 errors). An offline-evaluated motion model cut median between-fix position error from 225 m to 122 m.
+- **[UniTrip.gr](/projects/unitrip/):** Production group-travel booking platform built with SvelteKit, TypeScript, and PocketBase—covering multi-step booking, Viva card payments and webhooks, shareable group reservations, QR/UTM campaign attribution, and a realtime admin panel.
+- **[OpenCouncil (Google Summer of Code 2026)](/projects/greek-council-asr/):** Contributor across both the Next.js/TypeScript/Prisma platform (20 merged PRs) and Greek speech recognition. Built the council-speech benchmark behind OpenCouncil's provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), published a Whisper LoRA adapter on Hugging Face outperforming `whisper-large-v3` and `gpt-4o-transcribe`, and held back a later candidate adapter when its WER change proved statistically inconclusive.
+- **Applied AI & daily-driver tooling:** Built a [voice appointment finder](/posts/voice-appointment-finder/) evaluated on 64 Greek utterances (168 → 188 of 192 checks), [Brain](/projects/brain/) (local-first Markdown + LanceDB RAG over my own notes, 15 phases, 1,062 offline tests), [Codex Bridge](/projects/codex-bridge/) (fail-closed multi-agent job queue and sandbox, 1,000+ jobs executed, 4,800 lines of tests), and daily voice dictation tools across macOS and iOS ([DictationBar + soniox-core](/projects/dictation-stack/) and Foni).
 
-Recent projects include [Staseis](/projects/staseis/), a live public transport map, API and Android app for Athens and Thessaloniki, and [Atlas Prosvasis](https://atlas.haroldpoi.dev/), which explores the geographic coverage of Greece’s public online medical appointment directory. Teaching helps me notice the steps that seem obvious to a developer but leave a user stuck.
+Earlier, I automated repetitive ERP data entry at an agricultural cooperative with a Vue.js browser extension (estimated ~40% time reduction on frequent workflows) and sped up hotel front-desk check-in roughly 3× with Python scripts and a Leaflet guest map.
 
-I work mainly in Python, Go and TypeScript. I'm interested in software engineering, applied AI and automation roles where I can understand the problem, build the system and help people use it. Outside work, I subtitle films, play piano, swim and volunteer.
+I work mainly in **Python, Go, and TypeScript**, and I'm looking to join a small, product-focused engineering or Applied AI team where I can own hard problems end to end. Outside work, I teach digital skills, subtitle films, play piano, and swim.
 
 [CV](/cv/) · [GitHub](https://github.com/angelospk) · [LinkedIn](https://www.linkedin.com/in/angelos-papamichail/) · [Email](mailto:angelos.papamichail@gmail.com)

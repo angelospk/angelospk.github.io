@@ -5,29 +5,32 @@
 experiences:
   # Current Positions
   - id: gsoc-opencouncil
-    title: AI Engineer (GSoC 2026)
-    title_en: AI Engineer (GSoC 2026)
+    title: Google Summer of Code 2026 Contributor
+    title_en: Google Summer of Code 2026 Contributor
     organization: OpenCouncil (Schema Labs / GFOSS)
     organization_type: Open Source
     type: work
     period:
-      start: 2026-05
+      start: 2026-02
       end: 2026-10
     description: >-
-      Google Summer of Code 2026 contributor to OpenCouncil. Built the
-      datasets, training and evaluation tooling that decide how Greek council
-      transcripts are produced, so the volunteers who review them fix fewer errors by
-      hand. GSoC deliverable submitted in August 2026.
+      Google Summer of Code 2026 contributor (coding period May–Aug 2026) and
+      open-source contributor on OpenCouncil (20 merged PRs across the
+      Next.js/TypeScript/Prisma platform), building Greek speech-recognition
+      datasets, benchmarks, and statistical evaluation tooling aimed at reducing
+      manual transcript corrections.
     highlights:
     - text: >-
-        Trained and published a Greek Whisper LoRA model (Hugging Face) with dataset
-        review and reproducible evaluation tooling.
+        Built the Greek council-speech benchmark behind OpenCouncil's transcription
+        provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors).
     - text: >-
-        Cut deletion rate from 5.25% to 3.13% on 391 held-out windows (117 meetings);
-        overall WER change reported as inconclusive.
+        Curated about 5,000 speech pairs (10,000+ reviewed, 544 speakers, 10 cities),
+        published a Whisper LoRA beating whisper-large-v3 and gpt-4o-transcribe, and
+        held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows)
+        when overall WER change proved inconclusive (95% CI crossed zero).
     - text: >-
-        Kept the Next.js platform healthy: fixed hydration failures, sped up Turbopack
-        builds, shipped unauthenticated workflows.
+        Shipped 20 merged PRs on schemalabz/opencouncil: parallelized server fetches,
+        public utterance-context API, search highlighting, and hydration/Turbopack fixes.
     technologies:
     - Python
     - Whisper / ASR
@@ -126,7 +129,7 @@ experiences:
 
 
   - id: enosi-2025
-    title: Data Entry & Process Automation
+    title: Process Automation & Data Operations
     organization: Αγροτικός Συνεταιρισμός Διδυμοτείχου
     organization_en: Agricultural Cooperative of Didymoteicho
     type: work
@@ -161,7 +164,7 @@ experiences:
 
 
   - id: "tui-magic-life"
-    title: "Night Auditor"
+    title: "Night Auditor & Internal Tools Developer"
     organization: "TUI Magic Life Plimmiri by Atlantica"
     type: "work"
     period:
