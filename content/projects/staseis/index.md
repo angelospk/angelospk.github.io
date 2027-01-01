@@ -30,6 +30,11 @@ Greek transit operators send GPS positions for their buses, but only through und
 - **[staseis-map](https://github.com/angelospk/staseis-map)** (Svelte 5, MapLibre): the web map at staseis.gr, with a page per city, stop and line, up to five followed lines in colourblind-safe colours, a trip planner, stop alerts by web push or Telegram bot, and per-city statistics.
 - **[athens-transit-app](https://github.com/angelospk/athens-transit-app)** (Flutter, Android & iOS): nearby stops, arrivals, a planner, alerts that keep running with the app closed, a lock-screen live card and home-screen widgets.
 
+## Service notices and reliability
+
+- Delivered official OASA service notices via API and Telegram bot, with holiday-cutoff warnings in the trip planner across backend, web and app. The API exposes active notices in `/v2/alerts`, and the Telegram bot sends OASA notices between 09:00 Athens time and the notice's cutoff. Separate delivery records keep the stored bot state compatible with older versions if the bot is rolled back ([API](https://github.com/angelospk/staseis-rt/pull/311), [Telegram bot](https://github.com/angelospk/staseis-map/pull/183)). The backend marks scheduled rides after official holiday cutoffs as unconfirmed, and the [web map](https://github.com/angelospk/staseis-map/pull/181) and [app](https://github.com/angelospk/athens-transit-app/pull/176) show a warning with a link to the official notice ([backend](https://github.com/angelospk/staseis-rt/pull/308)).
+- Added 28-day per-line reliability stats to the Staseis app and web map. The app splits the last 28 complete OASA daily files into weekdays and weekends. Both the app and the web map read the backend's central reliability data and fall back to daily files ([app](https://github.com/angelospk/athens-transit-app/pull/134), [app data update](https://github.com/angelospk/athens-transit-app/pull/138), [web map](https://github.com/angelospk/staseis-map/pull/151)).
+
 ## Cities and sources
 
 | City | Live sources |

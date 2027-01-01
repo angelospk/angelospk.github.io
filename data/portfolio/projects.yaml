@@ -396,6 +396,12 @@
   - text: Three clients, one API
     detail: Svelte 5 + MapLibre web map with web-push and Telegram alerts; Flutter app
       (Android & iOS) with background alerts, lock-screen live card and home-screen widgets.
+  - text: Service notices and holiday warnings
+    detail: Delivered official OASA service notices via API and Telegram bot, with holiday-cutoff warnings in the trip planner across backend, web and app.
+    on_web_cv: true
+  - text: Line reliability
+    detail: Added 28-day per-line reliability stats to the Staseis app and web map.
+    on_web_cv: true
   links:
   - url: https://staseis.gr
     label: Live Map
@@ -1453,3 +1459,28 @@
   - PyInstaller
   - Cloudflare Workers
   featured: true
+
+- id: tarifas
+  title: tarifas
+  subtitle: Contributions to a taxi game set in Athens
+  type: contribution
+  category: fullstack
+  weight: 5
+  period:
+    start: '2026-12'
+    end: '2027-01'
+  description: >-
+    Contributed two merged pull requests to tarifas, a taxi game set in Athens: cache-friendly map deploys and an admin view of Claude costs and voice usage by purpose, with a read-only MCP tool.
+  highlights:
+  - text: Cache-friendly map deploys
+    detail: Versioned map files so returning visitors download only changed files after a deploy.
+  - text: Claude and voice usage by purpose
+    detail: Added an admin view of Claude costs and voice usage by purpose, plus a read-only get_costs MCP tool.
+  links:
+  - url: https://github.com/christosporios/tarifas
+    label: GitHub
+  technologies:
+  - JavaScript
+  - TypeScript
+  - MCP
+  featured: false

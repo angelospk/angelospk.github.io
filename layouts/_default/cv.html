@@ -37,29 +37,11 @@
     {{ end }}
 
     <h2>Selected projects</h2>
-    {{ range .Params.projects }}
-      {{ $id := . }}
-      {{ range where $d.projects "id" $id }}
-        {{ $href := "" }}
-        {{ $aliasTarget := printf "/projects/%s/" $id }}
-        {{ with $.Site.GetPage (printf "/projects/%s" $id) }}
-          {{ $href = .RelPermalink }}
-        {{ else }}
-          {{ range $.Site.RegularPages }}
-            {{ if in .Aliases $aliasTarget }}
-              {{ $href = .RelPermalink }}
-            {{ end }}
-          {{ end }}
-        {{ end }}
-        {{ if and (not $href) .links }}
-          {{ $href = (index .links 0).url }}
-        {{ end }}
-        <h3>{{ if $href }}<a href="{{ $href }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
-        <p>{{ .description }}</p>
-        <p class="cv-meta">{{ delimit .technologies ", " }}</p>
-      {{ else }}
-        {{ errorf "content/cv: project id %q is not in data/portfolio/projects.yaml" $id }}
-      {{ end }}
+    {{ template "cv-projects" (dict "ids" .Params.projects "data" $d "site" .Site) }}
+
+    {{ with .Params.contributions }}
+    <h2>Contributions to other projects</h2>
+    {{ template "cv-projects" (dict "ids" . "data" $d "site" $.Site) }}
     {{ end }}
 
     <h2>Education</h2>
@@ -92,4 +74,37 @@
   .cv h3 { margin-top: 2.4rem; margin-bottom: 8px; }
   .cv .cv-meta { margin-top: 0; margin-bottom: 16px; color: var(--fg-secondary); font-size: 1.4rem; line-height: 1.5; }
 </style>
+{{ end }}
+
+{{ define "cv-projects" }}
+    {{ range .ids }}
+      {{ $id := . }}
+      {{ range where $.data.projects "id" $id }}
+        {{ $href := "" }}
+        {{ $aliasTarget := printf "/projects/%s/" $id }}
+        {{ with $.site.GetPage (printf "/projects/%s" $id) }}
+          {{ $href = .RelPermalink }}
+        {{ else }}
+          {{ range $.site.RegularPages }}
+            {{ if in .Aliases $aliasTarget }}
+              {{ $href = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ if and (not $href) .links }}
+          {{ $href = (index .links 0).url }}
+        {{ end }}
+        <h3>{{ if $href }}<a href="{{ $href }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <p>{{ .description }}</p>
+        {{ $cvHighlights := where .highlights "on_web_cv" "eq" true }}
+        {{ with $cvHighlights }}
+          <ul>
+            {{ range . }}<li>{{ .detail }}</li>{{ end }}
+          </ul>
+        {{ end }}
+        <p class="cv-meta">{{ delimit .technologies ", " }}</p>
+      {{ else }}
+        {{ errorf "content/cv: project id %q is not in data/portfolio/projects.yaml" $id }}
+      {{ end }}
+    {{ end }}
 {{ end }}

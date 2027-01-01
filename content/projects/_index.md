@@ -80,6 +80,13 @@ GitHub backlog assistant syncing issues, PRs, and comments into SurrealDB with l
 
 [GitHub →](https://github.com/angelospk/project_secretary)
 
+## Contributions to other projects
+
+### [tarifas](/projects/tarifas/) (2026–2027)
+Contributed two merged pull requests to tarifas, a taxi game set in Athens: cache-friendly map deploys and an admin view of Claude costs and voice usage by purpose, with a read-only MCP tool.
+
+[GitHub →](https://github.com/christosporios/tarifas)
+
 ## Earlier and supporting work
 
 - **[Diesi Analytics](/projects/diesi-analytics/) (2026):** Radio play analytics (roughly 337,000 records) with ML next-song prediction and FastAPI/Vue dashboards. [Live demo →](https://diesi.haroldpoi.click)
