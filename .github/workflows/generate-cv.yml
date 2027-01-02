@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'cv/generate_tailored_cv.rb'
+      - 'cv/*_test.rb'
       - 'data/portfolio/**'
   workflow_dispatch:
     inputs:
@@ -29,6 +30,13 @@ jobs:
 
       - name: Setup Typst
         uses: typst-community/setup-typst@v5
+
+      - name: Run CV tests (shift-left)
+        run: |
+          for t in cv/*_test.rb; do
+            echo "=== $t ==="
+            LANG=en_US.UTF-8 ruby "$t"
+          done
 
       - name: Compile CV to PDF
         run: |

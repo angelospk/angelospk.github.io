@@ -20,7 +20,7 @@ Live buses, trolleys, metro, tram, and suburban rail on one map, with arrivals a
 ### [OpenCouncil — Google Summer of Code 2026](/projects/greek-council-asr/) (2026)
 **Greek council speech recognition and platform engineering**
 
-Google Summer of Code 2026 contributor (coding period May–Aug 2026) and open-source contributor on OpenCouncil (20 merged PRs across the Next.js/TypeScript/Prisma platform, Feb–Oct 2026). Built the Greek council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), curated about 5,000 speech pairs (10,000+ reviewed, 544 speakers, 10 cities), published a Hugging Face Whisper LoRA beating `whisper-large-v3` and `gpt-4o-transcribe`, and held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows) when meeting-clustered confidence intervals showed inconclusive WER gains.
+Google Summer of Code 2026 contributor (coding period May–Aug 2026) and open-source contributor on OpenCouncil (29 merged PRs across the Next.js/TypeScript/Prisma platform, Feb–Oct 2026). Built the Greek council-speech benchmark behind OpenCouncil's transcription provider switch (Gladia 0.2085 → Scribe v2 0.1377 WER, 34% fewer word errors), curated about 5,000 speech pairs (10,000+ reviewed, 544 speakers, 10 cities), published a Hugging Face Whisper LoRA beating `whisper-large-v3` and `gpt-4o-transcribe`, and held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows) when meeting-clustered confidence intervals showed inconclusive WER gains.
 
 *Technologies: Python, PyTorch, Whisper, LoRA / PEFT, CTranslate2, Next.js, TypeScript, Prisma / PostgreSQL*
 

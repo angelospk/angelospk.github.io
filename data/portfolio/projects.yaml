@@ -109,7 +109,7 @@
     Google Summer of Code 2026 contribution to OpenCouncil aimed at reducing manual
     corrections on Greek municipal council transcripts. Built the provider benchmark
     (-34% WER), curated about 5,000 speech pairs, published a Whisper LoRA beating
-    whisper-large-v3 and gpt-4o-transcribe, and shipped 20 merged platform PRs.
+    whisper-large-v3 and gpt-4o-transcribe, and shipped 29 merged platform PRs.
   context:
     problem: Council transcripts need human correction. Model changes must preserve
       speech and be evaluated consistently before they can justify a change to the
@@ -133,7 +133,7 @@
       windows) when its overall WER change proved statistically inconclusive.
   - text: >-
       Built dataset review tooling and a GPU serving path with word timestamps and
-      model-version metadata, plus 20 merged PRs on the Next.js platform.
+      model-version metadata, plus 29 merged PRs on the Next.js platform.
   links:
   - url: https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora
     label: Model

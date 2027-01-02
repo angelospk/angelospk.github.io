@@ -10,7 +10,7 @@ profile:
   
   # Short summary - will be used for CV headers
   summary: |
-    Full-stack and Applied AI engineer (MEng, Electrical and Computer Engineering) working in Python, Go, and TypeScript. Built Staseis, a live transit API, web map, and mobile app covering 30 Greek cities, and UniTrip.gr's production booking and payment system. Google Summer of Code 2026 contributor to OpenCouncil (20 merged PRs; Greek ASR benchmark cutting WER 34%; published Whisper LoRA). Seeking a full-stack or applied AI role in a small product team.
+    Full-stack and Applied AI engineer (MEng, Electrical and Computer Engineering) working in Python, Go, and TypeScript. Built Staseis, a live transit API, web map, and mobile app covering 30 Greek cities, and UniTrip.gr's production booking and payment system. Google Summer of Code 2026 contributor to OpenCouncil (29 merged PRs; Greek ASR benchmark cutting WER 34%; published Whisper LoRA). Seeking a full-stack or applied AI role in a small product team.
 
   # Longer about text - for the website
   about: |
@@ -21,7 +21,7 @@ profile:
     Recent work includes Staseis (live public-transport map, keyless Go API, and
     Flutter mobile app across 30 Greek cities), UniTrip.gr (production group-travel
     bookings and Viva card payments), Google Summer of Code 2026 with OpenCouncil
-    (20 merged PRs, Greek ASR provider benchmark, published Whisper LoRA), and
+    (29 merged PRs, Greek ASR provider benchmark, published Whisper LoRA), and
     daily-driver AI/agentic tooling (Brain, Codex Bridge, voice dictation).
 
     Outside work, I teach digital skills, subtitle films, play piano, and swim.

@@ -15,7 +15,7 @@ experiences:
       end: 2026-10
     description: >-
       Google Summer of Code 2026 contributor (coding period May–Aug 2026) and
-      open-source contributor on OpenCouncil (20 merged PRs across the
+      open-source contributor on OpenCouncil (29 merged PRs across the
       Next.js/TypeScript/Prisma platform), building Greek speech-recognition
       datasets, benchmarks, and statistical evaluation tooling aimed at reducing
       manual transcript corrections.
@@ -29,7 +29,7 @@ experiences:
         held back a candidate adapter (deletions 5.25% → 3.13% on 391 held-out windows)
         when overall WER change proved inconclusive (95% CI crossed zero).
     - text: >-
-        Shipped 20 merged PRs on schemalabz/opencouncil: parallelized server fetches,
+        Shipped 29 merged PRs on schemalabz/opencouncil: parallelized server fetches,
         public utterance-context API, search highlighting, and hydration/Turbopack fixes.
     technologies:
     - Python

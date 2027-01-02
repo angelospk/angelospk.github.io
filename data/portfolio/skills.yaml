@@ -28,8 +28,6 @@ skills:
       level: "intermediate"
     - name: "Flutter"
       level: "intermediate"
-    - name: "FastAPI"
-      level: "intermediate"
     - name: "Supabase (Postgres, RLS)"
       level: "intermediate"
     - name: "PocketBase"

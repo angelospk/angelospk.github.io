@@ -1,6 +1,6 @@
 ---
 title: OpenCouncil — Greek Council Speech Recognition & Platform (GSoC 2026)
-description: Greek speech recognition benchmark, published Whisper LoRA, statistical evaluation, and 20 merged platform PRs
+description: Greek speech recognition benchmark, published Whisper LoRA, statistical evaluation, and 29 merged platform PRs
 weight: 10
 aliases:
 - /projects/opencouncil/
@@ -31,7 +31,7 @@ Municipal council transcripts require hours of manual review because general-pur
 - **Dataset curation & review tooling:** Built a human-in-the-loop web review tool to filter acoustic and entity errors from cosmetic punctuation edits. Reviewed 10,000+ stored corrections and curated ~5,000 high-signal audio-text pairs across 544 speakers and 10 Greek cities.
 - **Published Whisper LoRA model:** Trained and published [`opencouncil/whisper-large-v3-el-council-lora`](https://huggingface.co/opencouncil/whisper-large-v3-el-council-lora) (0.1795 WER), outperforming both open-source `whisper-large-v3` (0.1988) and `gpt-4o-transcribe` (0.1937), with a GPU serving path returning word timestamps and model-version metadata.
 - **Disciplined statistical promotion gate:** Built reproducible evaluation with fixed audio, model hashes, and meeting-clustered confidence intervals. On the August 23 held-out set (391 windows from 117 meetings), a candidate adapter reduced deletion rate from **5.25% to 3.13%**, but its overall WER difference (-0.0040) had a 95% confidence interval crossing zero — so it was held back from production and documented rather than oversold.
-- **Full-stack platform contributions (20 merged PRs):** Across `schemalabz/opencouncil` (Next.js, React, TypeScript, Prisma/PostgreSQL), parallelized server-side fetches, shipped a public utterance-context API, live-broadcast embed cards, and search term highlighting, and fixed hydration, Turbopack, and data-integrity bugs.
+- **Full-stack platform contributions (29 merged PRs):** Across `schemalabz/opencouncil` (Next.js, React, TypeScript, Prisma/PostgreSQL), parallelized server-side fetches, shipped a public utterance-context API, live-broadcast embed cards, and search term highlighting, and fixed hydration, Turbopack, and data-integrity bugs.
 
 ## Links
 

@@ -6,7 +6,7 @@ template. Keep it short; the CV does the rest.
 
 A few facts I lean on across all of them:
 - MEng in Electrical & Computer Engineering (AUTH).
-- Google Summer of Code 2026 contributor on OpenCouncil (20 merged platform PRs, Greek ASR benchmark cutting WER 34%, published Hugging Face Whisper LoRA).
+- Google Summer of Code 2026 contributor on OpenCouncil (29 merged platform PRs, Greek ASR benchmark cutting WER 34%, published Hugging Face Whisper LoRA).
 - Built Staseis (`staseis.gr`), a live multi-city transit map, keyless Go API, and Flutter app covering 30 Greek cities (web, Android, iOS).
 - I ship full products end to end, not just features: UniTrip.gr (production group bookings + Viva payments), FindDoctors aggregator (Go), a voice appointment finder evaluated on 64 Greek utterances, Brain (local-first RAG, 1,062 tests), Codex Bridge (fail-closed agent queue, 1,000+ jobs), and daily-driver voice dictation across macOS and iOS.
 - Competitive chess background. It's where I learned to sit with a hard problem instead of guessing, and to think a few moves ahead.
@@ -20,7 +20,7 @@ and Flutter app covering 30 Greek cities on web, Android, and iOS), a booking pl
 live Viva payments for UniTrip.gr, and a Go service that aggregates public health
 appointments. I like small teams where I can own a problem from the database to the deploy,
 and I'm comfortable being the person who figures out the messy part nobody wants to touch.
-In Google Summer of Code 2026 I worked on open-source Greek speech-to-text and shipped 20
+In Google Summer of Code 2026 I worked on open-source Greek speech-to-text and shipped 29
 merged PRs on OpenCouncil, so I'm used to working in public, taking review, and keeping a
 codebase healthy over time.
 
@@ -55,7 +55,7 @@ evaluation, and the boring glue around it.
 
 Most of what I built this year has a microphone in it. In Google Summer of Code 2026 with
 OpenCouncil I benchmarked Greek speech-to-text providers (driving a 34% WER reduction in
-their switch from Gladia to Scribe v2), shipped 20 merged platform PRs, published a
+their switch from Gladia to Scribe v2), shipped 29 merged platform PRs, published a
 fine-tuned Whisper LoRA model at 0.1795 WER beating `whisper-large-v3` and
 `gpt-4o-transcribe`, and held back a later candidate adapter (deletions 5.25% → 3.13%)
 when meeting-clustered confidence intervals showed inconclusive net WER gain. Aloud is my
@@ -118,7 +118,7 @@ Short version, for a post or the "About" section:
 
 > In Google Summer of Code 2026 I contributed to OpenCouncil, an open-source project that
 > makes Greek municipal council meetings searchable and accountable. Across the project I
-> shipped 20 merged PRs on the Next.js/TypeScript/Prisma platform, built the Greek ASR
+> shipped 29 merged PRs on the Next.js/TypeScript/Prisma platform, built the Greek ASR
 > provider benchmark behind a 34% WER reduction (Gladia 0.2085 → Scribe v2 0.1377),
 > published a fine-tuned Whisper LoRA model on Hugging Face (0.1795 WER), and held back a
 > later candidate adapter (deletions 5.25% → 3.13%) when meeting-clustered confidence
